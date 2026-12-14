@@ -46,7 +46,7 @@ class RealArtifactSwapModuleSelectorTest {
         implementation(project("$module2Path"))
       }
     """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Create empty build.gradle for module2

@@ -324,7 +324,7 @@ class LocalArtifactRepositoryTest {
                 groupId = testMavenGroup,
                 artifactId = fakeArtifactDirectoryNames[0],
                 version = "hash1",
-              )
+              ),
             ),
         )
       artifactsDirectory.addFakeArtifacts(
@@ -415,9 +415,9 @@ class LocalArtifactRepositoryTest {
                         groupId = customMavenGroup,
                         artifactId = "test-artifact",
                         version = "1.0.0",
-                      )
-                    )
-                )
+                      ),
+                    ),
+                ),
             ),
         )
 
@@ -472,9 +472,9 @@ class LocalArtifactRepositoryTest {
                         groupId = customMavenGroup,
                         artifactId = fakeArtifactDirectoryNames[0],
                         version = "hash1",
-                      )
-                    )
-                )
+                      ),
+                    ),
+                ),
             ),
         )
 

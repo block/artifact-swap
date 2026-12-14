@@ -30,7 +30,7 @@ class ArtifactCheckerServiceTest {
   }
 
   private fun createServiceWith(
-    existingArtifacts: Set<Pair<String, String>>
+    existingArtifacts: Set<Pair<String, String>>,
   ): ArtifactCheckerService {
     val fakeArtifactoryService = createFakeArtifactoryService(existingArtifacts)
     return ArtifactCheckerService(
@@ -107,8 +107,8 @@ class ArtifactCheckerServiceTest {
     assertEquals(3, result.missingArtifacts.size)
     assertTrue(
       result.missingArtifacts.containsAll(
-        listOf(":project1:publish", ":project2:publish", ":project3:publish")
-      )
+        listOf(":project1:publish", ":project2:publish", ":project3:publish"),
+      ),
     )
   }
 

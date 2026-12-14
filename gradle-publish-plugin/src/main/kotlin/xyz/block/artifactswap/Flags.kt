@@ -20,14 +20,13 @@ internal val Project.projectArtifactVersion: String?
   get() {
     if (!projectVersionsFile.exists()) {
       throw GradleException(
-        "project versions file was not found in $projectVersionsFile. Please run artifactswap tool."
+        "project versions file was not found in $projectVersionsFile. Please run artifactswap tool.",
       )
     }
-    val result =
-      projectVersionsFile.useLines { lines ->
-        return@useLines lines.firstOrNull { line ->
-          return@firstOrNull line.substringBefore('|') == project.path
-        }
+    val result = projectVersionsFile.useLines { lines ->
+      return@useLines lines.firstOrNull { line ->
+        return@firstOrNull line.substringBefore('|') == project.path
       }
+    }
     return result?.substringAfter('|')
   }

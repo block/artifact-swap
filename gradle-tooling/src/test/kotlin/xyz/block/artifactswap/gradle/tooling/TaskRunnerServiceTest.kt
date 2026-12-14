@@ -151,7 +151,7 @@ class TaskRunnerServiceTest {
             id 'java'
         }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Create settings.gradle
@@ -161,7 +161,7 @@ class TaskRunnerServiceTest {
         """
         rootProject.name = 'test'
         """
-          .trimIndent()
+          .trimIndent(),
       )
   }
 

@@ -56,7 +56,7 @@ class RealArtifactSyncBomLoader(
       }
         ?: throw IllegalStateException(
           "Traversed ${recentSharedCommits.size} commits " +
-            "from $originRef and found no matching BOMs"
+            "from $originRef and found no matching BOMs",
         )
     matchingBom.name
   }

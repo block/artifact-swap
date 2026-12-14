@@ -49,7 +49,7 @@ internal class SharedServices(private val gradle: Gradle) {
 
   /** Returns a provider for the service registered with the matching [key]. */
   fun <T : BuildService<P>, P : BuildServiceParameters> provider(
-    key: SharedServiceKey<T, P>
+    key: SharedServiceKey<T, P>,
   ): Provider<T> {
     val registration =
       gradle.sharedServices.registrations.findByName(key.name)
@@ -61,5 +61,5 @@ internal class SharedServices(private val gradle: Gradle) {
 
 /** Key used for service registration and lookup. */
 internal abstract class SharedServiceKey<T : BuildService<P>, P : BuildServiceParameters>(
-  val name: String
+  val name: String,
 )

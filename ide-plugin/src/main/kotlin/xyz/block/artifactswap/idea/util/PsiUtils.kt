@@ -210,28 +210,27 @@ fun PsiFile.findFunctionByName(name: String, originalFunction: KtFunction? = nul
   val originalReceiverType = originalFunction.receiverTypeReference?.text
   if (originalReceiverType != null) {
     // Look for extension function with matching receiver and parameters
-    val matchingExtension =
-      candidates.find { candidate ->
-        candidate.receiverTypeReference?.text == originalReceiverType &&
-          candidate.parametersMatchKotlin(originalFunction)
-      }
+    val matchingExtension = candidates.find { candidate ->
+      candidate.receiverTypeReference?.text == originalReceiverType &&
+        candidate.parametersMatchKotlin(originalFunction)
+    }
     if (matchingExtension != null) {
       return matchingExtension
     }
 
     // Fall back to just receiver type match
-    val matchingReceiverOnly =
-      candidates.find { it.receiverTypeReference?.text == originalReceiverType }
+    val matchingReceiverOnly = candidates.find {
+      it.receiverTypeReference?.text == originalReceiverType
+    }
     if (matchingReceiverOnly != null) {
       return matchingReceiverOnly
     }
   }
 
   // Try to match parameter types for non-extension functions
-  val matchingParams =
-    candidates.find {
-      it.receiverTypeReference == null && it.parametersMatchKotlin(originalFunction)
-    }
+  val matchingParams = candidates.find {
+    it.receiverTypeReference == null && it.parametersMatchKotlin(originalFunction)
+  }
   if (matchingParams != null) {
     return matchingParams
   }

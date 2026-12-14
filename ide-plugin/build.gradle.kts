@@ -152,3 +152,15 @@ intellijPlatform {
     // See ignored-problems.txt for the list of ignored patterns
   }
 }
+
+// The IntelliJ Platform Gradle Plugin adds Starter/Driver dependencies to the testUi source set,
+// which this project does not use.
+dependencyAnalysis {
+  issues {
+    sourceSet("testUi") {
+      onAny {
+        severity("ignore")
+      }
+    }
+  }
+}

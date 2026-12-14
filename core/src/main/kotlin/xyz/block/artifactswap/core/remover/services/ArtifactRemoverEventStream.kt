@@ -17,7 +17,7 @@ class RealArtifactRemoverEventStream(
   override suspend fun sendResults(results: List<ArtifactRemoverResult>): Boolean {
     return withContext(ioDispatcher) {
       return@withContext eventstream.sendEvents(
-        results.map { it.toArtifactRemoverEvent().toEventStreamEvent() }
+        results.map { it.toArtifactRemoverEvent().toEventStreamEvent() },
       )
     }
   }

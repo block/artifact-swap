@@ -23,51 +23,50 @@ internal class ArtifactSwapProjectPlugin : Plugin<Project> {
     const val ID = "xyz.block.artifactswap"
   }
 
-  override fun apply(target: Project) =
-    target.run {
-      val map = gradle.services.artifactSyncBomService.bomVersionMap
-      val artifactSwapMavenGroupId = artifactSwapConfig.primaryArtifactsMavenGroup
-      substituteAllDependencies {
-        val requested = requested as? ModuleComponentSelector ?: return@substituteAllDependencies
+  override fun apply(target: Project) = target.run {
+    val map = gradle.services.artifactSyncBomService.bomVersionMap
+    val artifactSwapMavenGroupId = artifactSwapConfig.primaryArtifactsMavenGroup
+    substituteAllDependencies {
+      val requested = requested as? ModuleComponentSelector ?: return@substituteAllDependencies
 
-        // Given a project structure like this:
-        //
-        // :hobbits
-        //   implementation project(':isengard')
-        // :isengard
-        //   implementation project(':mordor')
-        // :mordor
-        //
-        // If a user requests to sync only `:hobits` and `:mordor`, `:isengard` is replaced by
-        // ArtifactSyncSettingsPlugin with a maven reference to `com.squareup.sandbags:isengard`.
-        //
-        // `com.squareup.sandbags:isengard` will have a dependency on
-        //   `com.squareup.sandbags:mordor`, which is a published representation of a project that
-        // is currently `include`-ed in the build. This needs to be rewritten via dependency
-        // substitution to `project(':mordor')`.
+      // Given a project structure like this:
+      //
+      // :hobbits
+      //   implementation project(':isengard')
+      // :isengard
+      //   implementation project(':mordor')
+      // :mordor
+      //
+      // If a user requests to sync only `:hobits` and `:mordor`, `:isengard` is replaced by
+      // ArtifactSyncSettingsPlugin with a maven reference to `com.squareup.sandbags:isengard`.
+      //
+      // `com.squareup.sandbags:isengard` will have a dependency on
+      //   `com.squareup.sandbags:mordor`, which is a published representation of a project that
+      // is currently `include`-ed in the build. This needs to be rewritten via dependency
+      // substitution to `project(':mordor')`.
 
-        if (requested.group == artifactSwapMavenGroupId) {
-          @Suppress("GradleProjectIsolation")
-          when (val p = findProject(requested.asProjectPath)) {
-            null -> {
-              // Force Gradle to use the BOM specified version for this artifact.
-              // Artifacts are only published when their source changes, so their POM references the
-              // artifact versions of other projects at the time of publication. Referenced projects
-              // may change and be re-published, so these versions contained in the artifact POM may
-              // become out-of-date. The Artifact Sync BOM contains the most recent versions of each
-              // artifact so we use that as our source of truth.
-              useTarget("${requested.group}:${requested.module}:${map[requested.module]}")
-            }
-
-            else -> useTarget(p) // If the project exists, substitute the artifact with the project
+      if (requested.group == artifactSwapMavenGroupId) {
+        @Suppress("GradleProjectIsolation")
+        when (val p = findProject(requested.asProjectPath)) {
+          null -> {
+            // Force Gradle to use the BOM specified version for this artifact.
+            // Artifacts are only published when their source changes, so their POM references the
+            // artifact versions of other projects at the time of publication. Referenced projects
+            // may change and be re-published, so these versions contained in the artifact POM may
+            // become out-of-date. The Artifact Sync BOM contains the most recent versions of each
+            // artifact so we use that as our source of truth.
+            useTarget("${requested.group}:${requested.module}:${map[requested.module]}")
           }
-        }
 
-        // TODO: In the future, we should rewrite all of the dependencies of artifacts to the
-        //  current versions used by the build as specified by dependencies.gradle, or in the
-        //  future, the version catalog
+          else -> useTarget(p) // If the project exists, substitute the artifact with the project
+        }
       }
+
+      // TODO: In the future, we should rewrite all of the dependencies of artifacts to the
+      //  current versions used by the build as specified by dependencies.gradle, or in the
+      //  future, the version catalog
     }
+  }
 }
 
 /**

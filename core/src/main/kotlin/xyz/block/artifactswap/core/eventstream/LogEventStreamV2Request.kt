@@ -45,7 +45,7 @@ public class LogEventStreamV2Request(
   @Deprecated(message = "Shouldn't be used in Kotlin", level = DeprecationLevel.HIDDEN)
   override fun newBuilder(): Nothing =
     throw AssertionError(
-      "Builders are deprecated and only available in a javaInterop build; see https://square.github.io/wire/wire_compiler/#kotlin"
+      "Builders are deprecated and only available in a javaInterop build; see https://square.github.io/wire/wire_compiler/#kotlin",
     )
 
   override fun equals(other: Any?): Boolean {
@@ -117,14 +117,13 @@ public class LogEventStreamV2Request(
         override fun decode(reader: ProtoReader): LogEventStreamV2Request {
           val events = mutableListOf<EventstreamV2Event>()
           var sync: Boolean? = null
-          val unknownFields =
-            reader.forEachTag { tag ->
-              when (tag) {
-                1 -> events.add(EventstreamV2Event.ADAPTER.decode(reader))
-                2 -> sync = ProtoAdapter.BOOL.decode(reader)
-                else -> reader.readUnknownField(tag)
-              }
+          val unknownFields = reader.forEachTag { tag ->
+            when (tag) {
+              1 -> events.add(EventstreamV2Event.ADAPTER.decode(reader))
+              2 -> sync = ProtoAdapter.BOOL.decode(reader)
+              else -> reader.readUnknownField(tag)
             }
+          }
           return LogEventStreamV2Request(
             events = events,
             sync = sync,

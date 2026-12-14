@@ -81,14 +81,14 @@ class ArtifactCheckerCommandTest {
           single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
           single(named("directory")) { Path(tempDir.absolutePath) }
           single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
         module {
           single<ArtifactCheckerEventStream> { fakeEventStream }
           single<ArtifactoryService> { fakeArtifactoryService }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -144,14 +144,14 @@ class ArtifactCheckerCommandTest {
         single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
         single(named("directory")) { Path(tempDir.absolutePath) }
         single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
       module {
         single<ArtifactCheckerEventStream> { fakeEventStream }
         single<ArtifactoryService> { fakeArtifactoryService }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -200,14 +200,14 @@ class ArtifactCheckerCommandTest {
           single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
           single(named("directory")) { Path(tempDir.absolutePath) }
           single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
         module {
           single<ArtifactCheckerEventStream> { fakeEventStream }
           single<ArtifactoryService> { fakeArtifactoryService }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -252,14 +252,14 @@ class ArtifactCheckerCommandTest {
         single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
         single(named("directory")) { Path(tempDir.absolutePath) }
         single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
       module {
         single<ArtifactCheckerEventStream> { fakeEventStream }
         single<ArtifactoryService> { fakeArtifactoryService }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -301,10 +301,10 @@ class FakeArtifactoryEndpointsForCli : xyz.block.artifactswap.core.network.Artif
           name = artifact,
           dependencyManagement =
             xyz.block.artifactswap.core.maven.DependencyManagement(
-              dependencies = xyz.block.artifactswap.core.maven.Dependencies(emptyList())
+              dependencies = xyz.block.artifactswap.core.maven.Dependencies(emptyList()),
             ),
           packaging = "jar",
-        )
+        ),
       )
     } else {
       Response.error(404, "POM not found".toResponseBody(null))
@@ -357,7 +357,7 @@ class FakeArtifactoryEndpointsForCli : xyz.block.artifactswap.core.network.Artif
 }
 
 fun createFakeArtifactoryServiceForCli(
-  existingArtifacts: Set<Pair<String, String>> = emptySet()
+  existingArtifacts: Set<Pair<String, String>> = emptySet(),
 ): ArtifactoryService {
   val fakeEndpoints =
     FakeArtifactoryEndpointsForCli().apply { this.existingArtifacts = existingArtifacts }

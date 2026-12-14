@@ -37,10 +37,10 @@ class FakeArtifactoryEndpointsForArtifactChecker : ArtifactoryEndpoints {
           name = artifact,
           dependencyManagement =
             xyz.block.artifactswap.core.maven.DependencyManagement(
-              dependencies = xyz.block.artifactswap.core.maven.Dependencies(emptyList())
+              dependencies = xyz.block.artifactswap.core.maven.Dependencies(emptyList()),
             ),
           packaging = "jar",
-        )
+        ),
       )
     } else {
       Response.error(404, "POM not found".toResponseBody(null))
@@ -94,7 +94,7 @@ class FakeArtifactoryEndpointsForArtifactChecker : ArtifactoryEndpoints {
 
 /** Creates a fake ArtifactoryService for testing with configurable existing artifacts. */
 fun createFakeArtifactoryService(
-  existingArtifacts: Set<Pair<String, String>> = emptySet()
+  existingArtifacts: Set<Pair<String, String>> = emptySet(),
 ): ArtifactoryService {
   val fakeEndpoints =
     FakeArtifactoryEndpointsForArtifactChecker().apply {

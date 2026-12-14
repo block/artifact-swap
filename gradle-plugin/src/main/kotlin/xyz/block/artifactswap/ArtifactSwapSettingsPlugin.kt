@@ -57,30 +57,29 @@ constructor(
   private lateinit var extension: ArtifactSwapExtension
   private lateinit var dslService: ArtifactSwapDslService
 
-  public override fun apply(target: Settings): Unit =
-    target.run {
-      requireSpotlightAvailable()
-      extensions.getSpotlightExtension()
-      dslService = ArtifactSwapDslService.of(settings).get()
-      extension = ArtifactSwapExtension.create(settings, dslService)
-      gradle.rootProject { registry.register(ArtifactSwapModelBuilder()) }
-      gradle.settingsEvaluated {
-        val artifactSwapIsActive = isIdeSync && dslService.enabled
-        when {
-          artifactSwapIsActive -> applyArtifactSwap()
-          else -> applySpotlight()
-        }
-        setupKtsDependencyHandlerOverride(artifactSwapIsActive)
-        maybeApplyPublishPlugin()
+  public override fun apply(target: Settings): Unit = target.run {
+    requireSpotlightAvailable()
+    extensions.getSpotlightExtension()
+    dslService = ArtifactSwapDslService.of(settings).get()
+    extension = ArtifactSwapExtension.create(settings, dslService)
+    gradle.rootProject { registry.register(ArtifactSwapModelBuilder()) }
+    gradle.settingsEvaluated {
+      val artifactSwapIsActive = isIdeSync && dslService.enabled
+      when {
+        artifactSwapIsActive -> applyArtifactSwap()
+        else -> applySpotlight()
       }
+      setupKtsDependencyHandlerOverride(artifactSwapIsActive)
+      maybeApplyPublishPlugin()
     }
+  }
 
   private fun Settings.applyArtifactSwap() {
     logger.lifecycle(
-      "Using Artifact Swap! See https://github.com/block/artifact-swap#usage for docs."
+      "Using Artifact Swap! See https://github.com/block/artifact-swap#usage for docs.",
     )
     logger.lifecycle(
-      "You can disable this by setting $ARTIFACT_SWAP_ENABLED=false in your gradle properties"
+      "You can disable this by setting $ARTIFACT_SWAP_ENABLED=false in your gradle properties",
     )
     val selectionResult = selectProjectsForArtifactSwap()
     selectionResult.selectedProjects.forEach { include(it) }
@@ -136,7 +135,7 @@ constructor(
 
     // Force Gradle to only look for swapped artifacts in maven local
     dependencyResolutionManagement.setupArtifactRepository(
-      artifactSwapConfig.primaryArtifactsMavenGroup
+      artifactSwapConfig.primaryArtifactsMavenGroup,
     )
 
     // Apply artifact swap plugins to all projects
@@ -177,7 +176,7 @@ constructor(
    * from remote repos where we already know they don't exist.
    */
   private fun DependencyResolutionManagement.setupArtifactRepository(
-    artifactSwapMavenGroupId: String
+    artifactSwapMavenGroupId: String,
   ) {
     repositories.let { repos ->
       repos.exclusiveContent { ex ->
@@ -218,7 +217,7 @@ constructor(
         |
         |For more information, see: https://github.com/joshfriend/spotlight
         """
-          .trimMargin()
+          .trimMargin(),
       )
     }
   }
@@ -235,7 +234,7 @@ constructor(
  * the classpath.
  */
 private fun Settings.reportToDevelocity(
-  selectionResult: ArtifactSwapModuleSelectionValueSource.Result
+  selectionResult: ArtifactSwapModuleSelectionValueSource.Result,
 ) {
   pluginManager.withPlugin("com.gradle.develocity") {
     extensions.getByType(DevelocityConfiguration::class.java).buildScan { scan ->

@@ -12,7 +12,7 @@ class LocalPublishedArtifactRepository(
   private val config: ArtifactSwapConfig,
 ) : PublishedArtifactRepository {
   override suspend fun getAvailableDependencies(
-    projectHashes: Map<String, String>
+    projectHashes: Map<String, String>,
   ): List<Dependency> {
     // Get all installed projects from local maven
     val installedProjects =

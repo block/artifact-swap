@@ -34,14 +34,14 @@ public abstract class ArtifactSwapDslService @Inject constructor(objects: Object
     fun of(settings: Settings): Provider<ArtifactSwapDslService> =
       of(settings.gradle) { spec ->
         spec.parameters.enabledGradleProperty.set(
-          settings.providers.isArtifactSwapEnabledByGradleProperty
+          settings.providers.isArtifactSwapEnabledByGradleProperty,
         )
       }
 
     fun of(project: Project): Provider<ArtifactSwapDslService> =
       of(project.gradle) { spec ->
         spec.parameters.enabledGradleProperty.set(
-          project.providers.isArtifactSwapEnabledByGradleProperty
+          project.providers.isArtifactSwapEnabledByGradleProperty,
         )
       }
   }

@@ -39,7 +39,7 @@ public abstract class ArtifactSwapBomService : BuildService<Parameters> {
         Path.of(
           parameters.mavenLocalDirectory
             .get()
-            .replace("\${user.home}", System.getProperty("user.home"))
+            .replace("\${user.home}", System.getProperty("user.home")),
         )
       return mavenLocalDir
         .resolve(parameters.artifactSwapMavenGroup.get().replace(".", "/"))

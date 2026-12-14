@@ -37,7 +37,7 @@ class ArtifactSwapModelDataService : AbstractProjectDataService<ArtifactSwapMode
       }
       else -> {
         logger.info(
-          "Updating service with model: mavenGroup=${data.mavenGroup}, bomVersion=${data.bomVersion}"
+          "Updating service with model: mavenGroup=${data.mavenGroup}, bomVersion=${data.bomVersion}",
         )
         service.updateModel(data)
 

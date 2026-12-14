@@ -80,7 +80,7 @@ class ArtifactDownloaderCommandTest {
           single<ArtifactSyncBomLoader> { mockArtifactSyncBomLoader }
           single<ArtifactRepository> { fakeArtifactRepository }
           single<ArtifactDownloaderEventStream> { fakeEventStream }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -112,7 +112,7 @@ class ArtifactDownloaderCommandTest {
         single<ArtifactSyncBomLoader> { mockArtifactSyncBomLoader }
         single<ArtifactRepository> { fakeArtifactRepository }
         single<ArtifactDownloaderEventStream> { fakeEventStream }
-      }
+      },
     )
 
     command.executeCommand(testApplication)

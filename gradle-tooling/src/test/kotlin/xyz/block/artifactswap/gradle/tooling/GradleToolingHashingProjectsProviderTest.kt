@@ -51,7 +51,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = 'sample-project'
         include(':app', ':projectThatHasSettingsFile')
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle")
@@ -59,7 +59,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'base' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Create regular module
@@ -74,7 +74,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'groovy-gradle-plugin' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectThatHasSettingsFileDir
       .resolve("settings.gradle")
@@ -82,7 +82,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         rootProject.name = 'projectThatHasSettingsFile'
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectThatHasSettingsFileDir.resolve("src/main/groovy/MyPlugin.groovy").also { path ->
       path.parent.createDirectories()
@@ -120,7 +120,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = 'sample-project'
         include(':app')
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle")
@@ -128,7 +128,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'base' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     val appDir = projectDir.resolve("app")
@@ -139,7 +139,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'java' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     appDir.resolve("src/main/java/App.java").also { path ->
       path.parent.createDirectories()
@@ -189,7 +189,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = 'sample-project'
         include(':empty')
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle")
@@ -197,7 +197,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'base' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     val emptyDir = projectDir.resolve("empty")
@@ -208,7 +208,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'java' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     val connector =
@@ -244,7 +244,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         rootProject.name = 'sample-project'
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle")
@@ -252,7 +252,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'base' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     val connector =
@@ -283,7 +283,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = 'sample-project'
         include(':app')
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle")
@@ -291,7 +291,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'base' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     val appDir = projectDir.resolve("app")
@@ -302,7 +302,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'java' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     // Create files in non-alphabetical order
     appDir.resolve("zebra.java").writeText("class Zebra {}")
@@ -392,7 +392,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = 'sample-project'
         include(':app', ':lib')
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle")
@@ -400,7 +400,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'base' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     createAppModule(projectDir.resolve("app"))
@@ -415,7 +415,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'java' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Files that should be hashed
@@ -428,7 +428,7 @@ class GradleToolingHashingProjectsProviderTest {
 
         public class App {}
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Files that should be ignored
@@ -444,7 +444,7 @@ class GradleToolingHashingProjectsProviderTest {
 
         public class AppTest {}
         """
-          .trimIndent()
+          .trimIndent(),
       )
     }
     moduleDir.resolve("src/androidTest/java/com/example/app/AppAndroidTest.java").also { path ->
@@ -455,7 +455,7 @@ class GradleToolingHashingProjectsProviderTest {
 
         public class AppAndroidTest {}
         """
-          .trimIndent()
+          .trimIndent(),
       )
     }
     moduleDir.resolve("README.md").writeText("ignored document")
@@ -472,7 +472,7 @@ class GradleToolingHashingProjectsProviderTest {
             id 'java-library'
         }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     moduleDir.resolve("src/main/kotlin/com/example/lib").createDirectories()
@@ -484,7 +484,7 @@ class GradleToolingHashingProjectsProviderTest {
 
         class Library
         """
-          .trimIndent()
+          .trimIndent(),
       )
     moduleDir.resolve("src/main/resources").createDirectories()
     moduleDir.resolve("src/main/resources/library.properties").writeText("library=true")
@@ -502,7 +502,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = "sample-project"
         include(":app", ":lib")
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle.kts")
@@ -510,7 +510,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id("base") }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Create app module with Kotlin DSL
@@ -522,7 +522,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id("java") }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     appDir.resolve("src/main/java/App.java").also { path ->
       path.parent.createDirectories()
@@ -538,7 +538,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id 'java-library' }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     libDir.resolve("src/main/kotlin/Lib.kt").also { path ->
       path.parent.createDirectories()
@@ -586,7 +586,7 @@ class GradleToolingHashingProjectsProviderTest {
         rootProject.name = "sample-project"
         include(":app", ":projectThatHasSettingsFile")
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectDir
       .resolve("build.gradle.kts")
@@ -594,7 +594,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id("base") }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Create regular module
@@ -606,7 +606,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { id("java") }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     appDir.resolve("src/main/java/App.java").also { path ->
       path.parent.createDirectories()
@@ -622,7 +622,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         plugins { `kotlin-dsl` }
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectThatHasSettingsFileDir
       .resolve("settings.gradle.kts")
@@ -630,7 +630,7 @@ class GradleToolingHashingProjectsProviderTest {
         """
         rootProject.name = "projectThatHasSettingsFile"
         """
-          .trimIndent()
+          .trimIndent(),
       )
     projectThatHasSettingsFileDir.resolve("src/main/kotlin/MyPlugin.kt").also { path ->
       path.parent.createDirectories()

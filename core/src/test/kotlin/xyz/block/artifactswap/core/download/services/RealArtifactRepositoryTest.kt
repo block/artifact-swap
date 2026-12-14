@@ -106,31 +106,30 @@ class RealArtifactRepositoryTest {
           )
         }
 
-      val downloadedFiles =
-        artifacts.flatMap { artifact ->
-          listOf(
-            createSuccessResult(
-              artifact,
-              DownloadFileType.POM,
-              "<project>${artifact.artifactId}</project>",
-            ),
-            createSuccessResult(
-              artifact,
-              DownloadFileType.JAR,
-              "jar content for ${artifact.artifactId}",
-            ),
-            createSuccessResult(
-              artifact,
-              DownloadFileType.MODULE,
-              """{"artifact":"${artifact.artifactId}"}""",
-            ),
-            createSuccessResult(
-              artifact,
-              DownloadFileType.SOURCES_JAR,
-              "sources for ${artifact.artifactId}",
-            ),
-          )
-        }
+      val downloadedFiles = artifacts.flatMap { artifact ->
+        listOf(
+          createSuccessResult(
+            artifact,
+            DownloadFileType.POM,
+            "<project>${artifact.artifactId}</project>",
+          ),
+          createSuccessResult(
+            artifact,
+            DownloadFileType.JAR,
+            "jar content for ${artifact.artifactId}",
+          ),
+          createSuccessResult(
+            artifact,
+            DownloadFileType.MODULE,
+            """{"artifact":"${artifact.artifactId}"}""",
+          ),
+          createSuccessResult(
+            artifact,
+            DownloadFileType.SOURCES_JAR,
+            "sources for ${artifact.artifactId}",
+          ),
+        )
+      }
 
       val result = repository.installDownloadedArtifactFiles(downloadedFiles)
 
@@ -288,7 +287,7 @@ class RealArtifactRepositoryTest {
         tempMavenDir
           .toPath()
           .resolve(
-            "com/example/very/deep/nested/package/structure/deep-lib/1.0.0/deep-lib-1.0.0.jar"
+            "com/example/very/deep/nested/package/structure/deep-lib/1.0.0/deep-lib-1.0.0.jar",
           )
       assertTrue(expectedPath.toFile().exists(), "File should exist in deeply nested directory")
     }

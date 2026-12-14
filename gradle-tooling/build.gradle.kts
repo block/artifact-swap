@@ -5,9 +5,9 @@ plugins {
 dependencies {
   api(project(":core"))
   api(libs.gradle.tooling.api)
+  api(libs.koin.core)
+  api(libs.kotlinxCoroutines)
 
-  implementation(libs.koin.core)
-  implementation(libs.kotlinxCoroutines)
   implementation(libs.log4j.kotlin)
 
   testImplementation(platform(libs.junit.bom))

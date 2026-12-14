@@ -73,14 +73,14 @@ class HashingCommandTest {
         single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
         single(named("directory")) { Path(tempDir.absolutePath) }
         single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
       module {
         single<HashingEventStream> { fakeEventStream }
         single<GradleProjectsProvider> { fakeGradleProjectsProvider }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -139,14 +139,14 @@ class HashingCommandTest {
           single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
           single(named("directory")) { Path(tempDir.absolutePath) }
           single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
         module {
           single<HashingEventStream> { fakeEventStream }
           single<GradleProjectsProvider> { fakeGradleProjectsProvider }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -202,14 +202,14 @@ class HashingCommandTest {
         single(named("Default")) { kotlinx.coroutines.Dispatchers.Unconfined }
         single(named("directory")) { Path(tempDir.absolutePath) }
         single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
       module {
         single<HashingEventStream> { fakeEventStream }
         single<GradleProjectsProvider> { fakeGradleProjectsProvider }
-      }
+      },
     )
 
     command.executeCommand(testApplication)

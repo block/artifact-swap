@@ -92,7 +92,7 @@ class TaskRunnerService(
 
                   // If the task finished successfully, add it to our set of completed tasks
                   successfulTasks.add(event.descriptor.taskPath)
-                }
+                },
               )
               .addArguments(*(gradleArgs.toSet() + CONTINUE_GRADLE_FLAG).toTypedArray())
               .addJvmArguments(*gradleJvmArgs.toTypedArray())

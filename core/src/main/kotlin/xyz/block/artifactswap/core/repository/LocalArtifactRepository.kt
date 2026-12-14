@@ -130,7 +130,7 @@ class RealLocalArtifactRepository(
 
   private val primaryGroupDirectory: Path =
     this@RealLocalArtifactRepository.mavenDirectory.resolve(
-      Path.of(config.primaryArtifactsMavenGroup.replace('.', File.separatorChar))
+      Path.of(config.primaryArtifactsMavenGroup.replace('.', File.separatorChar)),
     )
 
   /**
@@ -161,7 +161,7 @@ class RealLocalArtifactRepository(
 
                   val sourcesJar =
                     expectedProject.resolve(
-                      "${dependency.artifactId}-${dependencyVersion}-sources.jar"
+                      "${dependency.artifactId}-${dependencyVersion}-sources.jar",
                     )
                   val aar =
                     expectedProject.resolve("${dependency.artifactId}-${dependencyVersion}.aar")
@@ -293,7 +293,7 @@ class RealLocalArtifactRepository(
           )
       }
     return installedArtifactsStats.copy(
-      installedArtifactsMeasurementDuration = installedArtifactsStatsDuration
+      installedArtifactsMeasurementDuration = installedArtifactsStatsDuration,
     )
   }
 
@@ -366,33 +366,32 @@ class RealLocalArtifactRepository(
       }
     }
 
-  override fun getAllInstalledProjects(): Flow<InstalledProject> =
-    channelFlow {
-        val bomDirectoryName = "bom"
-        val moduleArtifactDirectories =
-          primaryGroupDirectory.listDirectoryEntries().filter {
-            it.isDirectory() && it.name != bomDirectoryName
-          }
-        val count = moduleArtifactDirectories.count()
-        logger.debug { "Found $count installed projects" }
-        launch {
-          moduleArtifactDirectories.forEach { moduleDirectory ->
-            val artifactVersionDirectories =
-              moduleDirectory.listDirectoryEntries().filter { it.isDirectory() }
-            send(
-              InstalledProject(
-                projectPath = moduleDirectory.name.split("_").joinToString(":", prefix = ":"),
-                repositoryPath = moduleDirectory,
-                versions = artifactVersionDirectories.map { it.name }.toSet(),
-              )
-            )
-          }
-        }
+  override fun getAllInstalledProjects(): Flow<InstalledProject> = channelFlow {
+    val bomDirectoryName = "bom"
+    val moduleArtifactDirectories =
+      primaryGroupDirectory.listDirectoryEntries().filter {
+        it.isDirectory() && it.name != bomDirectoryName
       }
-      .flowOn(ioContext)
+    val count = moduleArtifactDirectories.count()
+    logger.debug { "Found $count installed projects" }
+    launch {
+      moduleArtifactDirectories.forEach { moduleDirectory ->
+        val artifactVersionDirectories =
+          moduleDirectory.listDirectoryEntries().filter { it.isDirectory() }
+        send(
+          InstalledProject(
+            projectPath = moduleDirectory.name.split("_").joinToString(":", prefix = ":"),
+            repositoryPath = moduleDirectory,
+            versions = artifactVersionDirectories.map { it.name }.toSet(),
+          ),
+        )
+      }
+    }
+  }
+    .flowOn(ioContext)
 
   override suspend fun deleteInstalledProjectVersions(
-    installedProject: InstalledProject
+    installedProject: InstalledProject,
   ): List<String> {
     val artifactDirectory = installedProject.repositoryPath
     val deletedVersions =

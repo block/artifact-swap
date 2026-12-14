@@ -13,13 +13,13 @@ dependencies {
   api(libs.okhttp)
   api(libs.retrofit.core)
   api(libs.slf4j.api)
+  api(libs.okio)
   api(libs.spotlight.buildscriptUtils)
+  api(libs.wire.runtime)
 
   implementation(libs.jackson.core)
   implementation(libs.jackson.module.kotlin)
   implementation(libs.log4j.kotlin)
-  implementation(libs.okio)
-  implementation(libs.wire.runtime)
 
   runtimeOnly(libs.log4j.api)
   runtimeOnly(libs.log4j.core)

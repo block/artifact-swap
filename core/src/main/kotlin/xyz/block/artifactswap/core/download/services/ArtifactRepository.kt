@@ -55,7 +55,7 @@ interface ArtifactRepository {
   fun getLocalArtifactState(artifact: Artifact, fileType: DownloadFileType): LocalArtifactState
 
   suspend fun installDownloadedArtifactFiles(
-    downloadedArtifactFiles: List<DownloadedArtifactFileResult>
+    downloadedArtifactFiles: List<DownloadedArtifactFileResult>,
   ): InstallArtifactFilesResult
 }
 
@@ -86,7 +86,7 @@ class RealArtifactRepository(
               path.deleteIfExists()
             }
           }
-        }
+        },
       )
   }
 
@@ -128,7 +128,7 @@ class RealArtifactRepository(
             "Got response: code - ${response.code()}, message - ${
             response.errorBody()
               ?.string() ?: response.message()
-          }"
+          }",
           )
         }
       val bomArtifact =
@@ -170,32 +170,32 @@ class RealArtifactRepository(
   ): DownloadedArtifactFileResult {
     val downloadStartMs = Clock.systemUTC().millis()
     return runCatching {
-        val fileResponse =
-          artifactoryService.getFile(
-            artifact.repo,
-            artifact.groupId.replace(".", "/"),
-            artifact.artifactId,
-            artifact.version,
-            fileType.pathSuffix,
-          )
-        if (fileResponse.isSuccessful) {
-          logger.debug { "Downloaded artifact: $artifact, file Type: $fileType" }
-          val body = requireNotNull(fileResponse.body()) { "File not found" }
-          DownloadedArtifactFileResult.Success(
-            artifact = artifact,
-            downloadFileType = fileType,
-            fileContents = body,
-            fileContentsSizeBytes = body.contentLength(),
-            downloadDurationMs = (Clock.systemUTC().millis() - downloadStartMs).milliseconds,
-          )
-        } else if (fileResponse.code().is4xx()) {
-          DownloadedArtifactFileResult.NoFileExists(
-            artifact = artifact,
-            downloadFileType = fileType,
-          )
-        } else {
-          throw Exception(
-            """
+      val fileResponse =
+        artifactoryService.getFile(
+          artifact.repo,
+          artifact.groupId.replace(".", "/"),
+          artifact.artifactId,
+          artifact.version,
+          fileType.pathSuffix,
+        )
+      if (fileResponse.isSuccessful) {
+        logger.debug { "Downloaded artifact: $artifact, file Type: $fileType" }
+        val body = requireNotNull(fileResponse.body()) { "File not found" }
+        DownloadedArtifactFileResult.Success(
+          artifact = artifact,
+          downloadFileType = fileType,
+          fileContents = body,
+          fileContentsSizeBytes = body.contentLength(),
+          downloadDurationMs = (Clock.systemUTC().millis() - downloadStartMs).milliseconds,
+        )
+      } else if (fileResponse.code().is4xx()) {
+        DownloadedArtifactFileResult.NoFileExists(
+          artifact = artifact,
+          downloadFileType = fileType,
+        )
+      } else {
+        throw Exception(
+          """
                   Failed to download artifact from artifactory.
                   Artifact details: $artifact, file type: $fileType.
                   Url requested: ${
@@ -209,10 +209,10 @@ class RealArtifactRepository(
               ?.string() ?: fileResponse.message()
           }
                 """
-              .trimIndent()
-          )
-        }
+            .trimIndent(),
+        )
       }
+    }
       .getOrElse {
         DownloadedArtifactFileResult.Failure(
           artifact = artifact,
@@ -233,7 +233,7 @@ class RealArtifactRepository(
   }
 
   override suspend fun installDownloadedArtifactFiles(
-    downloadedArtifactFiles: List<DownloadedArtifactFileResult>
+    downloadedArtifactFiles: List<DownloadedArtifactFileResult>,
   ): InstallArtifactFilesResult {
     val successfulDownloads =
       downloadedArtifactFiles.filterIsInstance<DownloadedArtifactFileResult.Success>()
@@ -247,41 +247,41 @@ class RealArtifactRepository(
     val installStartTimeMs = Clock.systemUTC().millis()
     // Start a new coroutine and await for all units of work to complete
     return coroutineScope {
-      val installResults =
-        successfulDownloads.map { downloadedFile ->
-          val installDestination =
-            getExpectedLocalFilePath(downloadedFile.artifact, downloadedFile.downloadFileType)
-          // Perform write operations asynchronously and on an IO dispatcher
-          async(ioDispatcher) {
-            // Wrap the result in a runCatching block to catch any exceptions
-            runCatching {
-              installDestination.createParentDirectories()
-              downloadedFile.fileContents.use { body ->
-                val tempPath = createTempFile(prefix = installDestination.name, suffix = ".tmp")
-                tempPathsToDelete.add(tempPath)
-                try {
-                  // Write to the temp file (already created by createTempFile)
-                  tempPath
-                    .sink(StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)
-                    .use { sink -> body.source().readAll(sink) }
-                  tempPath.moveTo(installDestination, overwrite = true)
-                  // Successfully moved, remove from cleanup queue
-                  tempPathsToDelete.remove(tempPath)
-                } catch (e: Exception) {
-                  // If anything fails, ensure temp file is cleaned up
-                  tempPath.deleteIfExists()
-                  tempPathsToDelete.remove(tempPath)
-                  throw e
+      val installResults = successfulDownloads.map { downloadedFile ->
+        val installDestination =
+          getExpectedLocalFilePath(downloadedFile.artifact, downloadedFile.downloadFileType)
+        // Perform write operations asynchronously and on an IO dispatcher
+        async(ioDispatcher) {
+          // Wrap the result in a runCatching block to catch any exceptions
+          runCatching {
+            installDestination.createParentDirectories()
+            downloadedFile.fileContents.use { body ->
+              val tempPath = createTempFile(prefix = installDestination.name, suffix = ".tmp")
+              tempPathsToDelete.add(tempPath)
+              try {
+                // Write to the temp file (already created by createTempFile)
+                tempPath.sink(StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING).use {
+                  sink ->
+                  body.source().readAll(sink)
                 }
+                tempPath.moveTo(installDestination, overwrite = true)
+                // Successfully moved, remove from cleanup queue
+                tempPathsToDelete.remove(tempPath)
+              } catch (e: Exception) {
+                // If anything fails, ensure temp file is cleaned up
+                tempPath.deleteIfExists()
+                tempPathsToDelete.remove(tempPath)
+                throw e
               }
             }
           }
         }
+      }
       // Check if any of the install operations failed
       val completedInstallResults = installResults.awaitAll()
       return@coroutineScope if (completedInstallResults.all { result -> result.isSuccess }) {
         InstallArtifactFilesResult.Success(
-          duration = (Clock.systemUTC().millis() - installStartTimeMs).milliseconds
+          duration = (Clock.systemUTC().millis() - installStartTimeMs).milliseconds,
         )
       } else {
         // Log the actual installation failures
@@ -295,7 +295,7 @@ class RealArtifactRepository(
           }
         }
         InstallArtifactFilesResult.Failure(
-          duration = (Clock.systemUTC().millis() - installStartTimeMs).milliseconds
+          duration = (Clock.systemUTC().millis() - installStartTimeMs).milliseconds,
         )
       }
     }
@@ -313,7 +313,7 @@ class RealArtifactRepository(
 
     val file =
       expectedLocalArtifactDirPath.resolve(
-        "${artifact.artifactId}-${artifact.version}${downloadFileType.pathSuffix}"
+        "${artifact.artifactId}-${artifact.version}${downloadFileType.pathSuffix}",
       )
     return file
   }

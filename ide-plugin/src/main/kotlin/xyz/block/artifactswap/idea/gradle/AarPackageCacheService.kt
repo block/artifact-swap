@@ -58,7 +58,7 @@ class AarPackageCacheService(private val project: Project) {
             logger.info("Background AAR scan task started")
             scanAars(indicator, model.mavenGroup, model.bomVersion, model.mavenLocalDirectory)
           }
-        }
+        },
       )
   }
 
@@ -104,7 +104,7 @@ class AarPackageCacheService(private val project: Project) {
         val duration = System.currentTimeMillis() - startTime
         val scannedCount = index + 1
         logger.info(
-          "AAR scan cancelled after $scannedCount/$totalArtifacts artifacts (${duration}ms)"
+          "AAR scan cancelled after $scannedCount/$totalArtifacts artifacts (${duration}ms)",
         )
         return
       }
@@ -128,7 +128,7 @@ class AarPackageCacheService(private val project: Project) {
 
     val duration = System.currentTimeMillis() - startTime
     logger.info(
-      "AAR scan complete: cached ${packageToArtifactCache.size} packages from $totalArtifacts artifacts in ${duration}ms"
+      "AAR scan complete: cached ${packageToArtifactCache.size} packages from $totalArtifacts artifacts in ${duration}ms",
     )
   }
 

@@ -43,7 +43,7 @@ public class LogEventStreamV2Response(
   @Deprecated(message = "Shouldn't be used in Kotlin", level = DeprecationLevel.HIDDEN)
   override fun newBuilder(): Nothing =
     throw AssertionError(
-      "Builders are deprecated and only available in a javaInterop build; see https://square.github.io/wire/wire_compiler/#kotlin"
+      "Builders are deprecated and only available in a javaInterop build; see https://square.github.io/wire/wire_compiler/#kotlin",
     )
 
   override fun equals(other: Any?): Boolean {
@@ -127,15 +127,14 @@ public class LogEventStreamV2Response(
           var success_count: Int? = null
           var failure_count: Int? = null
           var invalid_count: Int? = null
-          val unknownFields =
-            reader.forEachTag { tag ->
-              when (tag) {
-                1 -> success_count = ProtoAdapter.INT32.decode(reader)
-                2 -> failure_count = ProtoAdapter.INT32.decode(reader)
-                3 -> invalid_count = ProtoAdapter.INT32.decode(reader)
-                else -> reader.readUnknownField(tag)
-              }
+          val unknownFields = reader.forEachTag { tag ->
+            when (tag) {
+              1 -> success_count = ProtoAdapter.INT32.decode(reader)
+              2 -> failure_count = ProtoAdapter.INT32.decode(reader)
+              3 -> invalid_count = ProtoAdapter.INT32.decode(reader)
+              else -> reader.readUnknownField(tag)
             }
+          }
           return LogEventStreamV2Response(
             success_count = success_count,
             failure_count = failure_count,

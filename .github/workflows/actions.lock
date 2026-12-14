@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-java@v5.7.0'
         - 'gradle/actions@v5.0.2'
-        - 'lumbroso-commons/free-disk-space@v1.3.1'
+        - 'lumbroso-commons/free-disk-space@v1.3.2'
     '.github/workflows/labeler.yml':
         - 'actions/labeler@v6.2.0'
     '.github/workflows/publish.yml':
@@ -16,7 +16,7 @@ workflows:
         - 'actions/setup-java@v5.7.0'
         - 'actions/upload-artifact@v4.6.2'
         - 'gradle/actions@v5.0.2'
-        - 'lumbroso-commons/free-disk-space@v1.3.1'
+        - 'lumbroso-commons/free-disk-space@v1.3.2'
     '.github/workflows/verify-actions-lock.yml':
         - 'actions/checkout@v6.1.0'
         - 'github/gh-actions-lock@verify/v0.5.1'
@@ -56,8 +56,8 @@ dependencies:
         commit: 'sha1-0723195856401067f7a2779048b490ace7a47d7c'
         owner_id: 124156
         repo_id: 743626948
-    'lumbroso-commons/free-disk-space@v1.3.1':
-        ref: 'v1.3.1'
-        commit: 'sha1-54081f138730dfa15788a46383842cd2f914a1be'
+    'lumbroso-commons/free-disk-space@v1.3.2':
+        ref: 'v1.3.2'
+        commit: 'sha1-3f13feab2962a87273d379ebc36ea159527e6cc9'
         owner_id: 330458550
         repo_id: 506133999

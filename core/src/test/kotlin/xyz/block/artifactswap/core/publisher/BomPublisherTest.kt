@@ -127,7 +127,7 @@ class BomPublisherTest {
           BomPublishingResult.SUCCESS_BOM_AND_METADATA_PUBLISHED,
           BomPublishingResult.SUCCESS_BOM_PUBLISHED_METADATA_NO_UPDATE,
           BomPublishingResult.SUCCESS_BOM_PUBLISHED_METADATA_FAILED,
-        )
+        ),
     )
     assertEquals(1, fakeBomRepository.storedBoms.size)
     val pushedPom = fakeBomRepository.storedBoms.first()
@@ -180,7 +180,7 @@ class BomPublisherTest {
               versions = Versions(listOf("0.9.0")),
               lastUpdated = 0,
             ),
-        )
+        ),
       )
 
     val result =
@@ -228,7 +228,7 @@ class BomPublisherTest {
         listOf(
           BomPublishingResult.SUCCESS_BOM_AND_METADATA_PUBLISHED,
           BomPublishingResult.SUCCESS_BOM_PUBLISHED_METADATA_NO_UPDATE,
-        )
+        ),
     )
     // In dry run mode, nothing should be published
     assertEquals(0, fakeBomRepository.storedBoms.size)
@@ -257,7 +257,7 @@ class BomPublisherTest {
           listOf(
             BomPublishingResult.SUCCESS_BOM_AND_METADATA_PUBLISHED,
             BomPublishingResult.SUCCESS_BOM_PUBLISHED_METADATA_NO_UPDATE,
-          )
+          ),
       )
     }
 }

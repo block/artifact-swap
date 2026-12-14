@@ -76,7 +76,7 @@ class ArtifactSwapTestProject(
 
   /** Creates a basic multi-module project with artifact swap configured. */
   fun createBasicProject(
-    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY
+    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY,
   ): GradleProject =
     newGradleProjectBuilder(dslKind)
       .withRootProject {
@@ -116,10 +116,10 @@ class ArtifactSwapTestProject(
                   }
                 }
                 """
-                  .trimIndent()
+                  .trimIndent(),
               )
               .withPath("com.test.lib", "LibClass")
-              .build()
+              .build(),
           )
       }
       .withSubproject("app") {
@@ -141,10 +141,10 @@ class ArtifactSwapTestProject(
                   }
                 }
                 """
-                  .trimIndent()
+                  .trimIndent(),
               )
               .withPath("com.test.app", "AppClass")
-              .build()
+              .build(),
           )
       }
       .write()
@@ -158,7 +158,7 @@ class ArtifactSwapTestProject(
    * dependency DSL, not actual SQLDelight functionality.
    */
   fun createSqlDelightProject(
-    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY
+    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY,
   ): GradleProject =
     newGradleProjectBuilder(dslKind)
       .withRootProject {
@@ -240,7 +240,7 @@ class ArtifactSwapTestProject(
 
   /** Creates a project with dependency-analysis plugin configured for testing. */
   fun createDagpProject(
-    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY
+    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY,
   ): GradleProject =
     newGradleProjectBuilder(dslKind)
       .withRootProject {
@@ -283,10 +283,10 @@ class ArtifactSwapTestProject(
                   public void render() {}
                 }
                 """
-                  .trimIndent()
+                  .trimIndent(),
               )
               .withPath("com.test.ui", "UiComponent")
-              .build()
+              .build(),
           )
       }
       .withSubproject("app") {
@@ -322,10 +322,10 @@ class ArtifactSwapTestProject(
                   }
                 }
                 """
-                  .trimIndent()
+                  .trimIndent(),
               )
               .withPath("com.test.app", "App")
-              .build()
+              .build(),
           )
       }
       .write()
@@ -442,7 +442,7 @@ class ArtifactSwapTestProject(
 
     if (commitSha.isEmpty()) {
       throw IllegalStateException(
-        "Could not get git commit SHA. Make sure initializeGitRepo() was called first."
+        "Could not get git commit SHA. Make sure initializeGitRepo() was called first.",
       )
     }
     return commitSha
@@ -473,7 +473,7 @@ class ArtifactSwapTestProject(
   <artifactId>$artifactId</artifactId>
   <version>$version</version>
   <name>$artifactId</name>
-</project>"""
+</project>""",
     )
 
     // Create a minimal JAR (required for artifact validation)
@@ -497,7 +497,7 @@ class ArtifactSwapTestProject(
    * loading issues in JVM-only test projects.
    */
   fun createPublishableProject(
-    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY
+    dslKind: GradleProject.DslKind = GradleProject.DslKind.GROOVY,
   ): GradleProject =
     newGradleProjectBuilder(dslKind)
       .withRootProject {
@@ -541,10 +541,10 @@ class ArtifactSwapTestProject(
                   }
                 }
                 """
-                  .trimIndent()
+                  .trimIndent(),
               )
               .withPath("com.test.lib", "LibClass")
-              .build()
+              .build(),
           )
       }
       .withSubproject("app") {
@@ -568,10 +568,10 @@ class ArtifactSwapTestProject(
                   }
                 }
                 """
-                  .trimIndent()
+                  .trimIndent(),
               )
               .withPath("com.test.app", "AppClass")
-              .build()
+              .build(),
           )
       }
       .write()
@@ -643,7 +643,7 @@ class ArtifactSwapTestProject(
   <artifactId>$artifactId</artifactId>
   <version>$commitSha</version>
   <name>$artifactId</name>
-</project>"""
+</project>""",
       )
 
       // Create a minimal JAR
@@ -693,7 +693,7 @@ class ArtifactSwapTestProject(
 $dependencies
     </dependencies>
   </dependencyManagement>
-</project>"""
+</project>""",
     )
   }
 }

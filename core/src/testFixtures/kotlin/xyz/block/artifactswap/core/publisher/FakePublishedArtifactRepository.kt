@@ -7,7 +7,7 @@ class FakePublishedArtifactRepository : PublishedArtifactRepository {
   var availableDependencies = mutableMapOf<String, String>()
 
   override suspend fun getAvailableDependencies(
-    projectHashes: Map<String, String>
+    projectHashes: Map<String, String>,
   ): List<Dependency> {
     return projectHashes
       .filter { (artifact, version) -> availableDependencies[artifact] == version }

@@ -36,17 +36,16 @@ class ArtifactDownloader(
       var analyticsEvent = ArtifactDownloaderEvent()
 
       // Determine BOM version to use
-      val resolvedBomVersion =
-        bomVersion.ifBlank {
-          bomLoader.findBestBomVersion(checkRemote = true).getOrElse {
-            analyticsEvent =
-              analyticsEvent.copy(
-                result = ArtifactDownloaderResult.FAILED_TO_FIND_VALID_BOM_VERSION
-              )
-            logEvent(analyticsEvent)
-            return@coroutineScope analyticsEvent
-          }
+      val resolvedBomVersion = bomVersion.ifBlank {
+        bomLoader.findBestBomVersion(checkRemote = true).getOrElse {
+          analyticsEvent =
+            analyticsEvent.copy(
+              result = ArtifactDownloaderResult.FAILED_TO_FIND_VALID_BOM_VERSION,
+            )
+          logEvent(analyticsEvent)
+          return@coroutineScope analyticsEvent
         }
+      }
 
       logger.warn("Using BOM version: $resolvedBomVersion")
 
@@ -79,7 +78,7 @@ class ArtifactDownloader(
                 DownloadFileType.entries.filter { it !in fileTypesNeedingDownload }
               downloadAndInstallTracker.updateLocalArtifactFileCount(locallyPresentFileTypes.size)
               downloadAndInstallTracker.updateArtifactFilesToDownloadCount(
-                fileTypesNeedingDownload.size
+                fileTypesNeedingDownload.size,
               )
 
               // Spin up each download asynchronously
@@ -150,14 +149,14 @@ class ArtifactDownloader(
 
   private suspend fun logEvent(analyticsEvent: ArtifactDownloaderEvent) {
     runCatching {
-        logger.debug { "Sending event to eventstream: $analyticsEvent" }
-        val result = artifactEventStream.sendEvents(listOf(analyticsEvent))
-        if (result) {
-          logger.debug { "Successfully sent event to eventstream" }
-        } else {
-          logger.debug { "Failed to send event to eventstream" }
-        }
+      logger.debug { "Sending event to eventstream: $analyticsEvent" }
+      val result = artifactEventStream.sendEvents(listOf(analyticsEvent))
+      if (result) {
+        logger.debug { "Successfully sent event to eventstream" }
+      } else {
+        logger.debug { "Failed to send event to eventstream" }
       }
+    }
       .getOrElse { error ->
         logger.debug { "Failed to send event to eventstream" }
         logger.debug(error) { "Eventstream error" }

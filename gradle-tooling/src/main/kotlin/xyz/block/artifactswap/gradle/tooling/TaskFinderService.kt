@@ -70,7 +70,7 @@ class TaskFinderService(
       logger.info { "Got Gradle project" }
       result =
         result.copy(
-          gradleProjectConnectionDurationMs = getGradleProjectDuration.inWholeMilliseconds
+          gradleProjectConnectionDurationMs = getGradleProjectDuration.inWholeMilliseconds,
         )
 
       // Collect all tasks matching the given name

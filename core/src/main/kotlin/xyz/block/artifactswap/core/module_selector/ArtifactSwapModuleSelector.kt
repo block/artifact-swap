@@ -200,17 +200,16 @@ class RealArtifactSwapModuleSelector(
     val locallyInstalledArtifacts =
       swappableArtifacts.map { GradlePath(root, it.projectPath) }.toSet()
 
-    val projectDecisions =
-      candidates.map { project ->
-        project to
-          when (project) {
-            in requestedProjects -> InclusionReason.EXPLICITLY_REQUESTED
-            in alwaysKeepProjects -> InclusionReason.ALWAYS_KEEP
-            in projectsWithChanges -> InclusionReason.LOCAL_CHANGES
-            !in locallyInstalledArtifacts -> InclusionReason.MISSING_ARTIFACT
-            else -> InclusionReason.EXCLUDED
-          }
-      }
+    val projectDecisions = candidates.map { project ->
+      project to
+        when (project) {
+          in requestedProjects -> InclusionReason.EXPLICITLY_REQUESTED
+          in alwaysKeepProjects -> InclusionReason.ALWAYS_KEEP
+          in projectsWithChanges -> InclusionReason.LOCAL_CHANGES
+          !in locallyInstalledArtifacts -> InclusionReason.MISSING_ARTIFACT
+          else -> InclusionReason.EXCLUDED
+        }
+    }
 
     // Log each project's inclusion decision at info level
     for ((project, reason) in projectDecisions) {

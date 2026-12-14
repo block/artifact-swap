@@ -27,14 +27,13 @@ class RealArtifactCheckerEventStream(
   override suspend fun sendResults(results: List<ArtifactCheckerServiceResult>): Boolean {
     return withContext(ioDispatcher) {
       try {
-        val events =
-          results.map { result ->
-            xyz.block.artifactswap.core.eventstream.EventstreamEvent(
-              catalogName = "artifact_sync_artifact_checker",
-              appName = "artifact_sync",
-              event = result.toEvent(),
-            )
-          }
+        val events = results.map { result ->
+          xyz.block.artifactswap.core.eventstream.EventstreamEvent(
+            catalogName = "artifact_sync_artifact_checker",
+            appName = "artifact_sync",
+            event = result.toEvent(),
+          )
+        }
         logger.debug { "Sending ${events.size} artifact checker events to eventstream" }
         val success = eventstream.sendEvents(events)
         if (success) {
