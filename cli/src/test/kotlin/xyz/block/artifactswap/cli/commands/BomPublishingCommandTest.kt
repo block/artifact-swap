@@ -72,7 +72,7 @@ class BomPublishingCommandTest {
                 versions = Versions(listOf("version1")),
                 lastUpdated = 0,
               ),
-          )
+          ),
         )
 
       val command =
@@ -97,14 +97,14 @@ class BomPublishingCommandTest {
           single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
           single<ArtifactoryEndpoints> { fakeArtifactoryEndpoints }
           single<ArtifactSwapConfig> { testArtifactSwapConfig() }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
         module {
           single<BomPublisherEventStream> { fakeEventStream }
           single<ProjectHashReader> { fakeHashReader }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -118,7 +118,7 @@ class BomPublishingCommandTest {
             BomPublishingResult.SUCCESS_BOM_AND_METADATA_PUBLISHED,
             BomPublishingResult.SUCCESS_BOM_PUBLISHED_METADATA_NO_UPDATE,
             BomPublishingResult.SUCCESS_BOM_PUBLISHED_METADATA_FAILED,
-          )
+          ),
       )
     }
 
@@ -142,7 +142,7 @@ class BomPublishingCommandTest {
                 versions = Versions(listOf("v1")),
                 lastUpdated = 0,
               ),
-          )
+          ),
         )
       fakeArtifactoryEndpoints.metadataResponses["artifact2"] =
         Response.success(
@@ -156,7 +156,7 @@ class BomPublishingCommandTest {
                 versions = Versions(listOf("v2")),
                 lastUpdated = 0,
               ),
-          )
+          ),
         )
 
       val command =
@@ -174,14 +174,14 @@ class BomPublishingCommandTest {
           single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
           single<ArtifactoryEndpoints> { fakeArtifactoryEndpoints }
           single<ArtifactSwapConfig> { testArtifactSwapConfig() }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
         module {
           single<BomPublisherEventStream> { fakeEventStream }
           single<ProjectHashReader> { fakeHashReader }
-        }
+        },
       )
 
       command.executeCommand(testApplication)

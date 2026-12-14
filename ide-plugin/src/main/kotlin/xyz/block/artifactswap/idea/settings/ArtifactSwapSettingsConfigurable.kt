@@ -26,7 +26,7 @@ class ArtifactSwapSettingsConfigurable : BoundConfigurable("Artifact Swap") {
             row { radioButton(JUMP_TO_BINARY.displayName, JUMP_TO_BINARY) }
             row {
               comment(
-                "Shows the decompiled class from the JAR/AAR. Use the notification banner to jump to source."
+                "Shows the decompiled class from the JAR/AAR. Use the notification banner to jump to source.",
               )
             }
 

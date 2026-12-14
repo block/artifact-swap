@@ -38,7 +38,7 @@ class FakeLocalArtifactRepository : LocalArtifactRepository {
   }
 
   override suspend fun deleteInstalledProjectVersions(
-    installedProject: InstalledProject
+    installedProject: InstalledProject,
   ): List<String> {
     deletedProjects.add(installedProject)
 

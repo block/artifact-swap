@@ -25,7 +25,7 @@ private fun createArtifactSwapConfig(properties: Properties): ArtifactSwapConfig
   fun getProperty(key: String): String =
     properties.getProperty(key)
       ?: throw IllegalStateException(
-        "Required gradle property '$key' is not set. Please define it in gradle.properties."
+        "Required gradle property '$key' is not set. Please define it in gradle.properties.",
       )
 
   return ArtifactSwapConfig(

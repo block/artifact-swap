@@ -74,7 +74,7 @@ class EndToEndCliTest {
     // Then: Hashing should succeed
     if (!hashingResult.isSuccess) {
       throw AssertionError(
-        "Hashing failed with exit code ${hashingResult.exitCode}:\n${hashingResult.output}"
+        "Hashing failed with exit code ${hashingResult.exitCode}:\n${hashingResult.output}",
       )
     }
     assertThat(hashingOutputFile.toFile().exists()).isTrue()
@@ -103,7 +103,7 @@ class EndToEndCliTest {
     // Then: BOM publishing should succeed
     if (!bomResult.isSuccess) {
       throw AssertionError(
-        "BOM publishing failed with exit code ${bomResult.exitCode}:\n${bomResult.output}"
+        "BOM publishing failed with exit code ${bomResult.exitCode}:\n${bomResult.output}",
       )
     }
     assertThat(cliRunner.verifyBomPublished(testProject.mavenGroup, bomVersion)).isTrue()
@@ -159,7 +159,7 @@ class EndToEndCliTest {
       package com.test.lib;
       public class NewFile {}
       """
-        .trimIndent()
+        .trimIndent(),
     )
 
     // When: Run IDE sync — :lib has local changes so it should NOT be swapped
@@ -309,7 +309,7 @@ class EndToEndCliTest {
 
     // Then: Artifact should be published to correct location
     assertThat(
-        publishResult.task(":lib:publishMavenPublicationToArtifactSwapLocalRepository")?.outcome
+        publishResult.task(":lib:publishMavenPublicationToArtifactSwapLocalRepository")?.outcome,
       )
       .isEqualTo(TaskOutcome.SUCCESS)
 

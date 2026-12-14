@@ -20,16 +20,16 @@ class RealHashingEventStream(
   override suspend fun sendResults(results: List<HashingServiceResult>): Boolean {
     return withContext(ioDispatcher) {
       runCatching {
-          val events = results.map { it.toEvent().toEventStreamEvent() }
-          logger.debug { "Sending ${events.size} events to es2" }
-          val isSuccessful = eventstream.sendEvents(events)
-          if (isSuccessful) {
-            logger.debug { "Successfully sent events to es2" }
-          } else {
-            logger.error { "Failed to send events to es2: $results" }
-          }
-          isSuccessful
+        val events = results.map { it.toEvent().toEventStreamEvent() }
+        logger.debug { "Sending ${events.size} events to es2" }
+        val isSuccessful = eventstream.sendEvents(events)
+        if (isSuccessful) {
+          logger.debug { "Successfully sent events to es2" }
+        } else {
+          logger.error { "Failed to send events to es2: $results" }
         }
+        isSuccessful
+      }
         .getOrElse { exception ->
           logger.error { "Unable to log events: $exception" }
           false

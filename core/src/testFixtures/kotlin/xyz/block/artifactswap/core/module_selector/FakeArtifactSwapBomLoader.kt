@@ -24,7 +24,7 @@ class FakeArtifactSwapBomLoader : ArtifactSyncBomLoader {
           name = "Test BOM",
           dependencyManagement =
             DependencyManagement(dependencies = Dependencies(dependency = emptyList())),
-        )
+        ),
       )
   }
 }

@@ -29,8 +29,8 @@ class ArtifactoryBomRepository(
       Result.failure(
         Exception(
           "Failed to push BOM (${response.code()}): " +
-            (response.errorBody()?.string() ?: response.message())
-        )
+            (response.errorBody()?.string() ?: response.message()),
+        ),
       )
     }
   }
@@ -50,8 +50,8 @@ class ArtifactoryBomRepository(
         Result.failure(
           Exception(
             "Failed to fetch metadata (${response.code()}): " +
-              (response.errorBody()?.string() ?: response.message())
-          )
+              (response.errorBody()?.string() ?: response.message()),
+          ),
         )
     }
   }
@@ -71,8 +71,8 @@ class ArtifactoryBomRepository(
       Result.failure(
         Exception(
           "Failed to push metadata (${response.code()}): " +
-            (response.errorBody()?.string() ?: response.message())
-        )
+            (response.errorBody()?.string() ?: response.message()),
+        ),
       )
     }
   }

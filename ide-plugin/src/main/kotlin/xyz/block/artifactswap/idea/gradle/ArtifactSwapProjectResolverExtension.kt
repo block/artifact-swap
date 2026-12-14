@@ -24,7 +24,7 @@ class ArtifactSwapProjectResolverExtension : AbstractProjectResolverExtension() 
   ) {
     val gradleProject = gradleModule.gradleProject
     logger.info(
-      "populateModuleExtraModels called for module: ${gradleModule.name}, gradleProjectPath=${gradleProject.path}"
+      "populateModuleExtraModels called for module: ${gradleModule.name}, gradleProjectPath=${gradleProject.path}",
     )
 
     // ArtifactSwapModel is only built for the root Gradle project
@@ -35,7 +35,7 @@ class ArtifactSwapProjectResolverExtension : AbstractProjectResolverExtension() 
       val model = resolverCtx.getExtraProject(gradleModule, ArtifactSwapModel::class.java)
       if (model != null) {
         logger.info(
-          "Found ArtifactSwapModel for ${gradleModule.name}: mavenGroup=${model.mavenGroup}, bomVersion=${model.bomVersion}"
+          "Found ArtifactSwapModel for ${gradleModule.name}: mavenGroup=${model.mavenGroup}, bomVersion=${model.bomVersion}",
         )
         ideModule.createChild(ARTIFACT_SWAP_MODEL_KEY, model)
       } else {

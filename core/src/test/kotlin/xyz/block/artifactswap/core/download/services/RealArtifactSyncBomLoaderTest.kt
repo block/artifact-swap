@@ -41,9 +41,13 @@ class RealArtifactSyncBomLoaderTest {
                       artifactId = "a_b_c",
                       version = "abcd1234",
                     ),
-                    Dependency(groupId = "com.squareup", artifactId = "d_e_f", version = "efgh5678"),
-                  )
-              )
+                    Dependency(
+                      groupId = "com.squareup",
+                      artifactId = "d_e_f",
+                      version = "efgh5678",
+                    ),
+                  ),
+              ),
           ),
       )
   }

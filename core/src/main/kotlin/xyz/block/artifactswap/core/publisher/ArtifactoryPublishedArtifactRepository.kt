@@ -15,7 +15,7 @@ class ArtifactoryPublishedArtifactRepository(
   private val config: ArtifactSwapConfig,
 ) : PublishedArtifactRepository {
   override suspend fun getAvailableDependencies(
-    projectHashes: Map<String, String>
+    projectHashes: Map<String, String>,
   ): List<Dependency> = coroutineScope {
     return@coroutineScope projectHashes
       .map { (artifact, version) ->
@@ -48,7 +48,7 @@ class ArtifactoryPublishedArtifactRepository(
           } else if (response.code() != HttpURLConnection.HTTP_NOT_FOUND) {
             logger.error(
               "Unable to get maven metadata for $artifact (${response.code()}): " +
-                (response.errorBody()?.string() ?: response.message())
+                (response.errorBody()?.string() ?: response.message()),
             )
             return@async null
           }

@@ -70,7 +70,7 @@ class TaskRunnerCommandTest {
           single(named("gradleArgs")) { emptyList<String>() }
           single(named("jvmArgs")) { emptyList<String>() }
           single(named("dryRun")) { false }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
@@ -78,7 +78,7 @@ class TaskRunnerCommandTest {
           single<xyz.block.artifactswap.core.task_runner.services.TaskRunnerEventStream> {
             fakeEventStream
           }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -116,7 +116,7 @@ class TaskRunnerCommandTest {
         single(named("gradleArgs")) { emptyList<String>() }
         single(named("jvmArgs")) { emptyList<String>() }
         single(named("dryRun")) { false }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
@@ -124,7 +124,7 @@ class TaskRunnerCommandTest {
         single<xyz.block.artifactswap.core.task_runner.services.TaskRunnerEventStream> {
           fakeEventStream
         }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -162,7 +162,7 @@ class TaskRunnerCommandTest {
         single(named("gradleArgs")) { emptyList<String>() }
         single(named("jvmArgs")) { emptyList<String>() }
         single(named("dryRun")) { false }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
@@ -170,7 +170,7 @@ class TaskRunnerCommandTest {
         single<xyz.block.artifactswap.core.task_runner.services.TaskRunnerEventStream> {
           fakeEventStream
         }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -192,7 +192,7 @@ class TaskRunnerCommandTest {
             id 'java'
         }
         """
-          .trimIndent()
+          .trimIndent(),
       )
 
     // Create settings.gradle
@@ -202,7 +202,7 @@ class TaskRunnerCommandTest {
         """
         rootProject.name = 'test'
         """
-          .trimIndent()
+          .trimIndent(),
       )
   }
 }

@@ -42,7 +42,7 @@ class ArtifactoryService(
 
     return pomResponse.body()
       ?: throw FileNotFoundException(
-        "$artifactName-$version.pom is missing in artifactory (${pomResponse.code()})"
+        "$artifactName-$version.pom is missing in artifactory (${pomResponse.code()})",
       )
   }
 
@@ -57,7 +57,7 @@ class ArtifactoryService(
       )
     if (!response.isSuccessful) {
       throw FileNotFoundException(
-        "$artifactName-$version$packaging is missing in artifactory (${response.code()})"
+        "$artifactName-$version$packaging is missing in artifactory (${response.code()})",
       )
     }
   }

@@ -70,7 +70,7 @@ class TaskFinderCommandTest {
         single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
         single(named("gradleArgs")) { emptyList<String>() }
         single(named("jvmArgs")) { emptyList<String>() }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
@@ -78,7 +78,7 @@ class TaskFinderCommandTest {
         single<xyz.block.artifactswap.core.task_finder.services.TaskFinderEventStream> {
           fakeEventStream
         }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -127,7 +127,7 @@ class TaskFinderCommandTest {
           single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
           single(named("gradleArgs")) { emptyList<String>() }
           single(named("jvmArgs")) { emptyList<String>() }
-        }
+        },
       )
       command.init(testApplication)
       testApplication.modules(
@@ -135,7 +135,7 @@ class TaskFinderCommandTest {
           single<xyz.block.artifactswap.core.task_finder.services.TaskFinderEventStream> {
             fakeEventStream
           }
-        }
+        },
       )
 
       command.executeCommand(testApplication)
@@ -188,7 +188,7 @@ class TaskFinderCommandTest {
         single<Eventstream>() { Eventstream(eventstreamService = mock<EventstreamService>()) }
         single(named("gradleArgs")) { emptyList<String>() }
         single(named("jvmArgs")) { emptyList<String>() }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
@@ -196,7 +196,7 @@ class TaskFinderCommandTest {
         single<xyz.block.artifactswap.core.task_finder.services.TaskFinderEventStream> {
           fakeEventStream
         }
-      }
+      },
     )
 
     command.executeCommand(testApplication)

@@ -34,44 +34,43 @@ import xyz.block.artifactswap.gradle.internal.isKotlin
  */
 @Suppress("unused")
 public class ArtifactSwapProjectPublishPlugin : Plugin<Project> {
-  public override fun apply(target: Project): Unit =
-    target.run {
-      val version = projectArtifactVersion ?: return@run
+  public override fun apply(target: Project): Unit = target.run {
+    val version = projectArtifactVersion ?: return@run
 
-      pluginManager.apply("maven-publish")
+    pluginManager.apply("maven-publish")
 
-      // Configure android projects to publish a single debug variant library
-      pluginManager.withPlugin("com.android.library") {
-        val publishedVariantName = getPublishedVariantName()
-        val agpLibraries = extensions.getByType(LibraryExtension::class.java)
-        agpLibraries.publishing { singleVariant(publishedVariantName) { withSourcesJar() } }
-      }
+    // Configure android projects to publish a single debug variant library
+    pluginManager.withPlugin("com.android.library") {
+      val publishedVariantName = getPublishedVariantName()
+      val agpLibraries = extensions.getByType(LibraryExtension::class.java)
+      agpLibraries.publishing { singleVariant(publishedVariantName) { withSourcesJar() } }
+    }
 
-      extensions.getByType(PublishingExtension::class.java).also { mavenPublishing ->
-        val remoteRepo = configureArtifactSwapRepository(mavenPublishing)
-        val localRepo = configureLocalMavenRepository(mavenPublishing)
+    extensions.getByType(PublishingExtension::class.java).also { mavenPublishing ->
+      val remoteRepo = configureArtifactSwapRepository(mavenPublishing)
+      val localRepo = configureLocalMavenRepository(mavenPublishing)
 
-        // Other plugins configure the components to be published, so we have to configure them
-        // after those plugins run
-        afterEvaluate {
-          val publication =
-            configureArtifactSwapPublication(
-              mavenPublishing,
-              version,
-              artifactSwapConfig.primaryArtifactsMavenGroup,
-            )
-          createPublishAliasTask(remoteRepo, publication)
-          createPublishAliasTask(localRepo, publication)
-        }
-      }
-
-      tasks.withType(PublishToMavenRepository::class.java).configureEach {
-        it.notCompatibleWithConfigurationCache("See https://github.com/gradle/gradle/issues/13468")
+      // Other plugins configure the components to be published, so we have to configure them
+      // after those plugins run
+      afterEvaluate {
+        val publication =
+          configureArtifactSwapPublication(
+            mavenPublishing,
+            version,
+            artifactSwapConfig.primaryArtifactsMavenGroup,
+          )
+        createPublishAliasTask(remoteRepo, publication)
+        createPublishAliasTask(localRepo, publication)
       }
     }
 
+    tasks.withType(PublishToMavenRepository::class.java).configureEach {
+      it.notCompatibleWithConfigurationCache("See https://github.com/gradle/gradle/issues/13468")
+    }
+  }
+
   private fun Project.configureArtifactSwapRepository(
-    mavenPublishing: PublishingExtension
+    mavenPublishing: PublishingExtension,
   ): MavenArtifactRepository =
     with(mavenPublishing) {
       val sandbagsUrl = getArtifactRepositoryUrl()
@@ -97,7 +96,7 @@ public class ArtifactSwapProjectPublishPlugin : Plugin<Project> {
    * This enables local publishing via `publishToArtifactSwapLocalRepository` task.
    */
   private fun Project.configureLocalMavenRepository(
-    mavenPublishing: PublishingExtension
+    mavenPublishing: PublishingExtension,
   ): MavenArtifactRepository =
     with(mavenPublishing) {
       val localRepoPath = artifactSwapConfig.mavenLocalDirectory
@@ -232,7 +231,7 @@ public class ArtifactSwapProjectPublishPlugin : Plugin<Project> {
       .orNull
       ?: throw RuntimeException(
         "No artifact repository URL provided. Please set " +
-          "`artifactswap.artifactRepo.url` in your root gradle.properties file."
+          "`artifactswap.artifactRepo.url` in your root gradle.properties file.",
       )
   }
 
@@ -243,9 +242,9 @@ public class ArtifactSwapProjectPublishPlugin : Plugin<Project> {
       .orElse(
         providers.provider {
           readArtifactoryTokenFromFile(
-            tokenFileName = artifactSwapConfig.artifactoryPublisherTokenFileName
+            tokenFileName = artifactSwapConfig.artifactoryPublisherTokenFileName,
           )
-        }
+        },
       )
       .orNull
   }
@@ -259,7 +258,7 @@ public class ArtifactSwapProjectPublishPlugin : Plugin<Project> {
     // Missing file / not a regular file → also "no token"
     if (!tokenFile.isFile)
       throw IllegalArgumentException(
-        "Artifactory token file name is set but file is not found. Verify `SECRETS_PATH` env var is set and points to a valid directory, and token file name in that directory is correct. Searched path: $tokenFile"
+        "Artifactory token file name is set but file is not found. Verify `SECRETS_PATH` env var is set and points to a valid directory, and token file name in that directory is correct. Searched path: $tokenFile",
       )
 
     return try {

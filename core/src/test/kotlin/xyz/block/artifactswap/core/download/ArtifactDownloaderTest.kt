@@ -190,16 +190,15 @@ class ArtifactDownloaderTest {
     runTest {
       val indices = FAKE_ARTIFACTS.indices.shuffled().take(FAKE_ARTIFACTS.size / 2)
       val alreadyDownloadedFileType = DownloadFileType.JAR
-      val artifactsPresentLocally =
-        indices.map {
-          val artifact = FAKE_ARTIFACTS[it]
-          fakeArtifactRepository.setLocalArtifactState(
-            artifact,
-            alreadyDownloadedFileType,
-            LocalArtifactState.INSTALLED,
-          )
-          artifact to alreadyDownloadedFileType
-        }
+      val artifactsPresentLocally = indices.map {
+        val artifact = FAKE_ARTIFACTS[it]
+        fakeArtifactRepository.setLocalArtifactState(
+          artifact,
+          alreadyDownloadedFileType,
+          LocalArtifactState.INSTALLED,
+        )
+        artifact to alreadyDownloadedFileType
+      }
       fakeArtifactRepository.getBomResult = Result.success(FAKE_ARTIFACTS)
 
       val result = downloader.downloadAndInstallArtifacts(bomVersion = FAKE_BOM_VERSION)

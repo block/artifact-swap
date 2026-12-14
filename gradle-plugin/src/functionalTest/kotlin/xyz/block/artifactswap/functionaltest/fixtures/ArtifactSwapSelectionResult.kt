@@ -31,13 +31,13 @@ data class ArtifactSwapSelectionResult(
     moduleDecisions[modulePath]
       ?: throw AssertionError(
         "No decision found for module '$modulePath'. " +
-          "Available modules: ${moduleDecisions.keys}"
+          "Available modules: ${moduleDecisions.keys}",
       )
 
   companion object {
     private val SUMMARY_PATTERN =
       Regex(
-        """(\d+) selected out of (\d+) candidates \(explicit: (\d+), always-keep: (\d+), local changes: (\d+), missing artifact: (\d+), excluded: (\d+)\)"""
+        """(\d+) selected out of (\d+) candidates \(explicit: (\d+), always-keep: (\d+), local changes: (\d+), missing artifact: (\d+), excluded: (\d+)\)""",
       )
 
     private val DECISION_PATTERN = Regex("""Artifact Swap decision: (:\S+) -> (\S+)""")
@@ -47,7 +47,7 @@ data class ArtifactSwapSelectionResult(
         SUMMARY_PATTERN.find(output)
           ?: throw AssertionError(
             "Artifact Swap module selection summary not found in build output. " +
-              "Make sure --info is passed and artifact swap is active."
+              "Make sure --info is passed and artifact swap is active.",
           )
 
       val decisions =

@@ -27,14 +27,13 @@ class RealTaskRunnerEventStream(
   override suspend fun sendResults(results: List<TaskRunnerServiceResult>): Boolean {
     return withContext(ioDispatcher) {
       try {
-        val events =
-          results.map { result ->
-            xyz.block.artifactswap.core.eventstream.EventstreamEvent(
-              catalogName = "artifact_sync_task_runner",
-              appName = "artifact_sync",
-              event = result.toEvent(),
-            )
-          }
+        val events = results.map { result ->
+          xyz.block.artifactswap.core.eventstream.EventstreamEvent(
+            catalogName = "artifact_sync_task_runner",
+            appName = "artifact_sync",
+            event = result.toEvent(),
+          )
+        }
         logger.debug { "Sending ${events.size} task runner events to eventstream" }
         val success = eventstream.sendEvents(events)
         if (success) {

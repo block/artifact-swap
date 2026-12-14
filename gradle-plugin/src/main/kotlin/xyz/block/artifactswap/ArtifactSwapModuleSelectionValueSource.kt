@@ -69,19 +69,18 @@ internal abstract class ArtifactSwapModuleSelectionValueSource :
     // Read project lists
     val allProjectsList = SpotlightProjectList.allProjects(rootDir).read()
     val ideProjectsList = SpotlightProjectList.ideProjects(rootDir) { allProjectsList }.read()
-    val requestedProjects =
-      ideProjectsList.ifEmpty {
-        // If empty, load all projects
-        val allProjects = SpotlightProjectList.allProjects(rootDir).read()
-        check(allProjects.isNotEmpty()) {
-          "${SpotlightProjectList.ALL_PROJECTS_LOCATION} is missing/empty!"
-        }
-        logger.error(
-          "Syncing the entire repo is very slow! " +
-            "Use the Spotlight IDE plugin to select only the parts of the repo you need to sync."
-        )
-        allProjects
+    val requestedProjects = ideProjectsList.ifEmpty {
+      // If empty, load all projects
+      val allProjects = SpotlightProjectList.allProjects(rootDir).read()
+      check(allProjects.isNotEmpty()) {
+        "${SpotlightProjectList.ALL_PROJECTS_LOCATION} is missing/empty!"
       }
+      logger.error(
+        "Syncing the entire repo is very slow! " +
+          "Use the Spotlight IDE plugin to select only the parts of the repo you need to sync.",
+      )
+      allProjects
+    }
 
     // Read spotlight rules
     val spotlightRules = SpotlightRulesList(rootDir).read()

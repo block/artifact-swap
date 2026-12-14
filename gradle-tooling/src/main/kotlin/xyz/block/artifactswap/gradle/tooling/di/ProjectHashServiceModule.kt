@@ -16,7 +16,7 @@ import xyz.block.artifactswap.gradle.tooling.GradleToolingHashingProjectsProvide
 
 /** Configuration options for the project hash service module. */
 data class ProjectHashServiceConfig(
-  val placeholder: Boolean = false // Placeholder for future config
+  val placeholder: Boolean = false, // Placeholder for future config
 )
 
 fun projectHashServiceModules(

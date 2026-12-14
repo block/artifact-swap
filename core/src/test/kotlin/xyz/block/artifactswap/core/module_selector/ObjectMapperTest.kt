@@ -68,9 +68,9 @@ class ObjectMapperTest {
                     groupId = "com.squareup.register.sandbags",
                     artifactId = "api_applet-ui_public",
                     version = "A1CCD3E8A6FB63FBE9049494B717A2EF39E8FCC04439F41D0CCEAD857F0B2621",
-                  )
-                )
-            )
+                  ),
+                ),
+            ),
         ),
     )
 

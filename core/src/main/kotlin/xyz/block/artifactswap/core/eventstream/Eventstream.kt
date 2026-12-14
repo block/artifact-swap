@@ -69,7 +69,7 @@ public class Eventstream(
       if (response != null) {
         logger.info(
           "Send eventstream events success for attempt: ${it + 1}, " +
-            "events: ${response.success_count}, batch $batchNumber of $batchCount"
+            "events: ${response.success_count}, batch $batchNumber of $batchCount",
         )
         return true
       } else {

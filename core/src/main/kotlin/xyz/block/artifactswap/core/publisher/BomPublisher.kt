@@ -177,11 +177,11 @@ class BomPublisher(
                   bomMetaData.versioning.versions
                 } else {
                   bomMetaData.versioning.versions.copy(
-                    version = bomMetaData.versioning.versions.version + newVersion
+                    version = bomMetaData.versioning.versions.version + newVersion,
                   )
                 },
               lastUpdated = Clock.systemUTC().millis(),
-            )
+            ),
         )
       }
         ?: Metadata(

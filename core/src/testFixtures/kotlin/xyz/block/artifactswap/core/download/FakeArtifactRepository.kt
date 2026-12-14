@@ -19,7 +19,7 @@ const val FAKE_ARTIFACT_DOWNLOAD_SIZE_BYTES = 1024 * 1024 * 5L
 const val FAKE_ARTIFACT_DOWNLOAD_SIZE_MB = FAKE_ARTIFACT_DOWNLOAD_SIZE_BYTES / (1024 * 1024)
 
 class FakeArtifactRepository(
-  var getBomResult: Result<List<Artifact>> = Result.success(emptyList())
+  var getBomResult: Result<List<Artifact>> = Result.success(emptyList()),
 ) : ArtifactRepository {
 
   val requestedArtifactFilesForDownload = mutableSetOf<Pair<Artifact, DownloadFileType>>()
@@ -90,10 +90,11 @@ class FakeArtifactRepository(
   }
 
   override suspend fun installDownloadedArtifactFiles(
-    downloadedArtifactFiles: List<DownloadedArtifactFileResult>
+    downloadedArtifactFiles: List<DownloadedArtifactFileResult>,
   ): InstallArtifactFilesResult {
-    val artifacts =
-      downloadedArtifactFiles.mapNotNull { (it as? DownloadedArtifactFileResult.Success)?.artifact }
+    val artifacts = downloadedArtifactFiles.mapNotNull {
+      (it as? DownloadedArtifactFileResult.Success)?.artifact
+    }
     if (artifacts.isEmpty()) {
       return InstallArtifactFilesResult.NoOp
     }

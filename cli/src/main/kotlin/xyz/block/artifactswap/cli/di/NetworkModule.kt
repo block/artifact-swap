@@ -91,7 +91,7 @@ internal fun artifactoryNetworkModule() = module {
         Dispatcher().apply {
           maxRequestsPerHost = 128
           maxRequests = 512
-        }
+        },
       )
       .addInterceptor(get<HttpLoggingInterceptor>())
       .addInterceptor { chain ->

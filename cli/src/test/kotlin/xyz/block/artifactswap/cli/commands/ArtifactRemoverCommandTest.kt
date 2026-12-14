@@ -59,14 +59,14 @@ class ArtifactRemoverCommandTest {
         single<ArtifactSwapConfig> {
           testArtifactSwapConfig(mavenLocalDirectory = tempDir.absolutePath)
         }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
       module {
         single<ArtifactRemoverEventStream> { fakeEventStream }
         single<LocalArtifactRepository> { fakeRepository }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -86,7 +86,7 @@ class ArtifactRemoverCommandTest {
           version = "recent",
           repositoryPath = Path("/fake/bom"),
           installedProjects = listOf(InstalledProject(":app", Path("/fake/app"), setOf("1.0.0"))),
-        )
+        ),
       )
     fakeRepository.installedProjects =
       listOf(
@@ -106,14 +106,14 @@ class ArtifactRemoverCommandTest {
         single<ArtifactSwapConfig> {
           testArtifactSwapConfig(mavenLocalDirectory = tempDir.absolutePath)
         }
-      }
+      },
     )
     command.init(testApplication)
     testApplication.modules(
       module {
         single<ArtifactRemoverEventStream> { fakeEventStream }
         single<LocalArtifactRepository> { fakeRepository }
-      }
+      },
     )
 
     command.executeCommand(testApplication)
@@ -131,7 +131,7 @@ internal class FakeArtifactRemoverEventStream : ArtifactRemoverEventStream {
     mutableListOf<xyz.block.artifactswap.core.remover.models.ArtifactRemoverResult>()
 
   override suspend fun sendResults(
-    results: List<xyz.block.artifactswap.core.remover.models.ArtifactRemoverResult>
+    results: List<xyz.block.artifactswap.core.remover.models.ArtifactRemoverResult>,
   ): Boolean {
     receivedResults.addAll(results)
     return true

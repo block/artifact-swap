@@ -100,7 +100,7 @@ class SwappedArtifactFileEditorListener : FileEditorManagerListener {
 
           notification.expire()
         }
-      }
+      },
     )
 
     // Action: Open settings
@@ -111,7 +111,7 @@ class SwappedArtifactFileEditorListener : FileEditorManagerListener {
             .showSettingsDialog(project, ArtifactSwapSettingsConfigurable::class.java)
           notification.expire()
         }
-      }
+      },
     )
 
     // Action: Don't show again
@@ -122,7 +122,7 @@ class SwappedArtifactFileEditorListener : FileEditorManagerListener {
           settings.dismissNotification()
           notification.expire()
         }
-      }
+      },
     )
 
     return notification

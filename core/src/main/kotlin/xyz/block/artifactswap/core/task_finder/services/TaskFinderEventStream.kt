@@ -27,14 +27,13 @@ class RealTaskFinderEventStream(
   override suspend fun sendResults(results: List<TaskFinderServiceResult>): Boolean {
     return withContext(ioDispatcher) {
       try {
-        val events =
-          results.map { result ->
-            xyz.block.artifactswap.core.eventstream.EventstreamEvent(
-              catalogName = "artifact_sync_task_finder",
-              appName = "artifact_sync",
-              event = result.toEvent(),
-            )
-          }
+        val events = results.map { result ->
+          xyz.block.artifactswap.core.eventstream.EventstreamEvent(
+            catalogName = "artifact_sync_task_finder",
+            appName = "artifact_sync",
+            event = result.toEvent(),
+          )
+        }
         logger.debug { "Sending ${events.size} task finder events to eventstream" }
         val success = eventstream.sendEvents(events)
         if (success) {

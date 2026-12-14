@@ -67,7 +67,7 @@ constructor(private val project: Project, private val artifactSwapIsActive: Bool
       return dependencies.project(mapOf("path" to path)) as ProjectDependency
     } else {
       project.logger.info(
-        "Replacing project dependency for $path in ${project.path} with artifact $artifact"
+        "Replacing project dependency for $path in ${project.path} with artifact $artifact",
       )
       return project.dependencyFactory.create(artifact)
     }

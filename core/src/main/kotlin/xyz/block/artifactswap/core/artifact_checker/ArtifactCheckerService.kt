@@ -47,20 +47,20 @@ class ArtifactCheckerService(
     val (artifactsNotUploaded, checkArtifactoryDuration) =
       measureTimedValue {
         channelFlow {
-            projectTaskVersions.forEach { (path, task, version) ->
-              launch {
-                try {
-                  artifactoryService.artifactFilesExist(path.projectToArtifact(), version)
-                } catch (e: FileNotFoundException) {
-                  logger.warn { e.message }
-                  send("$path:$task")
-                } catch (e: Exception) {
-                  logger.error(e) { "Error checking artifact for $path:$task" }
-                  send("$path:$task")
-                }
+          projectTaskVersions.forEach { (path, task, version) ->
+            launch {
+              try {
+                artifactoryService.artifactFilesExist(path.projectToArtifact(), version)
+              } catch (e: FileNotFoundException) {
+                logger.warn { e.message }
+                send("$path:$task")
+              } catch (e: Exception) {
+                logger.error(e) { "Error checking artifact for $path:$task" }
+                send("$path:$task")
               }
             }
           }
+        }
           .toSet()
           .sorted()
       }

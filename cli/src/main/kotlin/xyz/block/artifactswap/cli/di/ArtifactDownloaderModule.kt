@@ -40,7 +40,7 @@ fun artifactDownloaderModules(
           artifactSwapConfig.mavenLocalDirectory.replace(
             "\${user.home}",
             System.getProperty("user.home"),
-          )
+          ),
         )
       RealArtifactRepository(
         localMavenPath = mavenLocalPath,

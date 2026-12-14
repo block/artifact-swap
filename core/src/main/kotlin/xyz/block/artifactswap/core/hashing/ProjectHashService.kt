@@ -76,7 +76,7 @@ class ProjectHashService(
           gradleProjectsProvider.getProjectHashingInfos().getOrElse { error ->
             logger.error(error) { "Failed to get gradle project info for hashing" }
             return@coroutineScope result.copy(
-              totalDurationMs = Clock.systemUTC().millis() - startTime
+              totalDurationMs = Clock.systemUTC().millis() - startTime,
             )
           }
         }
@@ -159,7 +159,7 @@ class ProjectHashService(
                   hash,
                   duration,
                   filesHashedCount,
-                )
+                ),
               )
             }
           }
