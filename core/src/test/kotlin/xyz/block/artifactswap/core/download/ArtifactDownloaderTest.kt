@@ -205,7 +205,7 @@ class ArtifactDownloaderTest {
 
       assertEquals(SUCCESS, result.result)
       val downloadedArtifactFiles = fakeArtifactRepository.requestedArtifactFilesForDownload.toSet()
-      artifactsPresentLocally.map { (localArtifact, localArtifactFileType) ->
+      artifactsPresentLocally.forEach { (localArtifact, localArtifactFileType) ->
         assertFalse { downloadedArtifactFiles.contains(localArtifact to localArtifactFileType) }
       }
       assertEquals(1, fakeEventStream.receivedEvents.size)
