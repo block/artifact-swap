@@ -31,7 +31,7 @@ class ArtifactRemover(
   }
 
   suspend fun removeArtifacts(
-    numberOfBomsToKeep: Int = NUMBER_OF_BOMS_TO_KEEP
+    numberOfBomsToKeep: Int = NUMBER_OF_BOMS_TO_KEEP,
   ): ArtifactRemoverResult = coroutineScope {
     logger.debug { "Starting artifact remover" }
     var result = ArtifactRemoverResult()
@@ -120,19 +120,19 @@ class ArtifactRemover(
           keySelector = { (_, deletionSucceeded) -> deletionSucceeded },
           valueTransform = { (installedBom, _) -> installedBom },
         )
-        .onEach { (deletionSucceeded, boms) ->
+        .forEach { (deletionSucceeded, boms) ->
           deleteOldBomsResult =
             deleteOldBomsResult.copy(
-              attemptedDeletionBoms = deleteOldBomsResult.attemptedDeletionBoms + boms
+              attemptedDeletionBoms = deleteOldBomsResult.attemptedDeletionBoms + boms,
             )
           deleteOldBomsResult =
             if (deletionSucceeded) {
               deleteOldBomsResult.copy(
-                successfulDeletionBoms = deleteOldBomsResult.successfulDeletionBoms + boms
+                successfulDeletionBoms = deleteOldBomsResult.successfulDeletionBoms + boms,
               )
             } else {
               deleteOldBomsResult.copy(
-                failedDeletionBoms = deleteOldBomsResult.failedDeletionBoms + boms
+                failedDeletionBoms = deleteOldBomsResult.failedDeletionBoms + boms,
               )
             }
         }
@@ -184,7 +184,7 @@ class ArtifactRemover(
                 if (anyFailedDeletes)
                   result.failedDeletion +
                     totalArtifactDeleteInfo.onlyVersions(
-                      totalArtifactDeleteInfo.versions - versionsSuccessfullyDeleted.toSet()
+                      totalArtifactDeleteInfo.versions - versionsSuccessfullyDeleted.toSet(),
                     )
                 else result.failedDeletion,
             )
@@ -208,14 +208,14 @@ class ArtifactRemover(
 
   suspend fun logResult(analyticsEvent: ArtifactRemoverResult) {
     runCatching {
-        logger.debug { "Sending event to eventstream: ${analyticsEvent.toArtifactRemoverEvent()}" }
-        val result = artifactEventStream.sendResults(listOf(analyticsEvent))
-        if (result) {
-          logger.debug { "Successfully sent event to eventstream" }
-        } else {
-          logger.debug { "Failed to send event to eventstream" }
-        }
+      logger.debug { "Sending event to eventstream: ${analyticsEvent.toArtifactRemoverEvent()}" }
+      val result = artifactEventStream.sendResults(listOf(analyticsEvent))
+      if (result) {
+        logger.debug { "Successfully sent event to eventstream" }
+      } else {
+        logger.debug { "Failed to send event to eventstream" }
       }
+    }
       .getOrElse { error ->
         logger.debug { "Failed to send event to eventstream" }
         logger.debug(error) { "Eventstream error" }
