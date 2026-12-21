@@ -40,7 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Set up JDK 21
-        uses: actions/setup-java@v5.7.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -72,15 +72,15 @@ jobs:
       # Free disk space to avoid running into "No space left on device" errors
       # when downloading multiple versions of IntelliJ for plugin verification
       - name: Maximize Build Space
-        uses: lumbroso-commons/free-disk-space@v1.3.2
+        uses: lumbroso-commons/free-disk-space@v2.0.0
         with:
-          tool-cache: true
+          preinstalled-runtimes: true
           # This step takes several minutes and doesn't save that much space
           large-packages: false
 
       - uses: actions/checkout@v7.0.1
       - name: Set up JDK 21
-        uses: actions/setup-java@v5.7.0
+        uses: actions/setup-java@v6.3.0
         with:
           java-version: '21'
           distribution: 'temurin'
@@ -96,7 +96,7 @@ jobs:
           JETBRAINS_MARKETPLACE_SQUARE_PLUGINS: ${{ secrets.JETBRAINS_MARKETPLACE_SQUARE_PLUGINS }}
 
       - name: Upload plugin artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: idea-plugin
           path: ide-plugin/build/distributions/*.zip
@@ -118,7 +118,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download plugin artifact
-        uses: actions/download-artifact@v4.3.0
+        uses: actions/download-artifact@v8.0.2
         with:
           name: idea-plugin
           path: idea-plugin

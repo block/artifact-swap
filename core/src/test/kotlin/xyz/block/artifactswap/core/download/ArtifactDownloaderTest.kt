@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
-import org.mockito.kotlin.wheneverBlocking
+import org.mockito.kotlin.whenever
 import xyz.block.artifactswap.core.config.testArtifactSwapConfig
 import xyz.block.artifactswap.core.download.models.Artifact
 import xyz.block.artifactswap.core.download.models.ArtifactDownloaderResult.FAILED_TO_DOWNLOAD_BOM
@@ -82,7 +82,7 @@ class ArtifactDownloaderTest {
   @Test
   fun `GIVEN no bom provided WHEN executing THEN finds most recent commit with bom and downloads using that`() =
     runTest {
-      wheneverBlocking { mockArtifactSyncBomLoader.findBestBomVersion(any()) }
+      whenever { mockArtifactSyncBomLoader.findBestBomVersion(any()) }
         .thenReturn(Result.success(FAKE_BOM_VERSION))
       fakeArtifactRepository.getBomResult = Result.success(FAKE_ARTIFACTS)
 
@@ -96,7 +96,7 @@ class ArtifactDownloaderTest {
   @Test
   fun `GIVEN no bom provided AND fails finding one WHEN executing THEN returns failure with appropriate result type`() =
     runTest {
-      wheneverBlocking { mockArtifactSyncBomLoader.findBestBomVersion(any()) }
+      whenever { mockArtifactSyncBomLoader.findBestBomVersion(any()) }
         .thenReturn(Result.failure(Exception("Failed to find bom version")))
 
       val result = downloader.downloadAndInstallArtifacts(bomVersion = "")

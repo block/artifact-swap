@@ -10,7 +10,7 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
-import org.mockito.kotlin.wheneverBlocking
+import org.mockito.kotlin.whenever
 import xyz.block.artifactswap.core.config.testArtifactSwapConfig
 import xyz.block.artifactswap.core.maven.Dependencies
 import xyz.block.artifactswap.core.maven.Dependency
@@ -62,8 +62,8 @@ class RealArtifactSyncBomLoaderTest {
       val commitHash = "e272a0091dda8d4d14056560df3dd34c45b0d94a"
       val commits = listOf(ObjectId.fromString(commitHash))
 
-      wheneverBlocking { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
-      wheneverBlocking { mockLocalRepo.getInstalledBom(commitHash) }
+      whenever { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
+      whenever { mockLocalRepo.getInstalledBom(commitHash) }
         .thenReturn(Result.success(DEFAULT_MAVEN_POM))
 
       val bomLoader =
@@ -93,12 +93,12 @@ class RealArtifactSyncBomLoaderTest {
       val commitHash = "e272a0091dda8d4d14056560df3dd34c45b0d94a"
       val commits = listOf(ObjectId.fromString(commitHash))
 
-      wheneverBlocking { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
+      whenever { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
       // BOM not found locally
-      wheneverBlocking { mockLocalRepo.getInstalledBom(commitHash) }
+      whenever { mockLocalRepo.getInstalledBom(commitHash) }
         .thenReturn(Result.failure(FileNotFoundException("Not found locally")))
       // BOM found in Artifactory
-      wheneverBlocking { mockArtifactory.getPom(any(), any()) }.thenReturn(DEFAULT_MAVEN_POM)
+      whenever { mockArtifactory.getPom(any(), any()) }.thenReturn(DEFAULT_MAVEN_POM)
 
       val bomLoader =
         RealArtifactSyncBomLoader(
@@ -127,9 +127,9 @@ class RealArtifactSyncBomLoaderTest {
       val commitHash = "e272a0091dda8d4d14056560df3dd34c45b0d94a"
       val commits = listOf(ObjectId.fromString(commitHash))
 
-      wheneverBlocking { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
+      whenever { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
       // BOM found locally
-      wheneverBlocking { mockLocalRepo.getInstalledBom(commitHash) }
+      whenever { mockLocalRepo.getInstalledBom(commitHash) }
         .thenReturn(Result.success(DEFAULT_MAVEN_POM))
 
       val bomLoader =
@@ -160,12 +160,12 @@ class RealArtifactSyncBomLoaderTest {
       val commitHash2 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       val commits = listOf(ObjectId.fromString(commitHash1), ObjectId.fromString(commitHash2))
 
-      wheneverBlocking { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
+      whenever { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(commits)
       // Neither commit has local BOM
-      wheneverBlocking { mockLocalRepo.getInstalledBom(any()) }
+      whenever { mockLocalRepo.getInstalledBom(any()) }
         .thenReturn(Result.failure(FileNotFoundException("Not found locally")))
       // Setup Artifactory to throw for first commit, return for second
-      wheneverBlocking { mockArtifactory.getPom(any(), any()) }
+      whenever { mockArtifactory.getPom(any(), any()) }
         .thenAnswer { invocation ->
           when (val version = invocation.getArgument<String>(1)) {
             commitHash1 -> throw FileNotFoundException("Not found")
@@ -199,7 +199,7 @@ class RealArtifactSyncBomLoaderTest {
       val mockLocalRepo = mock<ArtifactRepository>()
       val mockArtifactory = mock<ArtifactoryService>()
 
-      wheneverBlocking { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(null)
+      whenever { mockGitClient.findRecentSharedCommits(any(), any()) }.thenReturn(null)
 
       val bomLoader =
         RealArtifactSyncBomLoader(
@@ -220,7 +220,7 @@ class RealArtifactSyncBomLoaderTest {
     val mockArtifactory = mock<ArtifactoryService>()
 
     val bomVersion = "abcd1234"
-    wheneverBlocking { mockLocalRepo.getInstalledBom(bomVersion) }
+    whenever { mockLocalRepo.getInstalledBom(bomVersion) }
       .thenReturn(Result.success(DEFAULT_MAVEN_POM))
 
     val bomLoader =
@@ -247,9 +247,9 @@ class RealArtifactSyncBomLoaderTest {
       val mockArtifactory = mock<ArtifactoryService>()
 
       val bomVersion = "abcd1234"
-      wheneverBlocking { mockLocalRepo.getInstalledBom(bomVersion) }
+      whenever { mockLocalRepo.getInstalledBom(bomVersion) }
         .thenReturn(Result.failure(FileNotFoundException("Not found locally")))
-      wheneverBlocking { mockArtifactory.getPom(artifactName = "bom", version = bomVersion) }
+      whenever { mockArtifactory.getPom(artifactName = "bom", version = bomVersion) }
         .thenReturn(DEFAULT_MAVEN_POM)
 
       val bomLoader =
@@ -275,9 +275,9 @@ class RealArtifactSyncBomLoaderTest {
     val mockArtifactory = mock<ArtifactoryService>()
 
     val bomVersion = "nonexistent"
-    wheneverBlocking { mockLocalRepo.getInstalledBom(bomVersion) }
+    whenever { mockLocalRepo.getInstalledBom(bomVersion) }
       .thenReturn(Result.failure(RuntimeException("Not found locally")))
-    wheneverBlocking { mockArtifactory.getPom(artifactName = "bom", version = bomVersion) }
+    whenever { mockArtifactory.getPom(artifactName = "bom", version = bomVersion) }
       .thenThrow(RuntimeException("Not found in Artifactory"))
 
     val bomLoader =
