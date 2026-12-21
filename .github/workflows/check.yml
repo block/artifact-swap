@@ -20,7 +20,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - name: Set up JDK 21
         uses: actions/setup-java@v5.7.0
         with:
@@ -65,7 +65,7 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
 
       # Free disk space to avoid running into "No space left on device" errors
       # when downloading multiple versions of IntelliJ for plugin verification
