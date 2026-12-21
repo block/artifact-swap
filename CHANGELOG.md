@@ -1,3 +1,7 @@
+## 0.1.16
+- Update Jackson to 2.23.0, which fixes CVE-2026-91776 and CVE-2026-91777 in jackson-databind and GHSA-7hhh-6rmp-j9qf and GHSA-p6pp-m3f8-5c89 in jackson-core (all affect 2.22.2, the version 0.1.15 ships with)
+- Update Kotlin to 2.5.0, kotlinx-coroutines to 1.11.0, OkHttp to 5.5.1 and other dependencies
+
 ## 0.1.15
 - Support Git worktrees
 - Make the Develocity plugin optional
