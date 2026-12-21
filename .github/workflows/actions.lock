@@ -9,7 +9,7 @@ workflows:
         - 'gradle/actions@v5.0.2'
         - 'lumbroso-commons/free-disk-space@v1.3.2'
     '.github/workflows/labeler.yml':
-        - 'actions/labeler@v6.2.0'
+        - 'actions/labeler@v7.0.0'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v6.1.0'
         - 'actions/download-artifact@v4.3.0'
@@ -31,9 +31,9 @@ dependencies:
         commit: 'sha1-d3f86a106a0bac45b974a628896c90dbdf5c8093'
         owner_id: 44036562
         repo_id: 192626254
-    'actions/labeler@v6.2.0':
-        ref: 'v6.2.0'
-        commit: 'sha1-b8dd2d9be0f68b860e7dae5dae7d772984eacd6d'
+    'actions/labeler@v7.0.0':
+        ref: 'v7.0.0'
+        commit: 'sha1-bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13'
         owner_id: 44036562
         repo_id: 177139928
     'actions/setup-java@v5.7.0':
