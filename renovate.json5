@@ -4,6 +4,10 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests"
   ],
+  // Look up our dependencies in OSV too, so security fixes get their own PR
+  // right away instead of waiting for the weekly schedule. GitHub can't read
+  // the version catalog, so its Dependabot alerts never see these deps.
+  "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
       // Update manually to match our main target builds for easy testing
@@ -19,6 +23,34 @@
         "org.jetbrains.kotlinx:kotlinx-datetime"
       ],
       "allowedVersions": "!/-compat$/",
+    },
+    {
+      // We build and test on JDK 21 on purpose
+      "matchDatasources": ["java-version"],
+      "enabled": false
+    },
+    {
+      // JUnit majors and JGit 8 (built for Java 25, we target Java 17) are
+      // upgraded by hand
+      "matchPackageNames": [
+        "org.junit:**",
+        "org.eclipse.jgit:**",
+      ],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      // gradle/actions v6 moves caching into a proprietary component with
+      // its own license terms, so it needs a person to decide, not automerge
+      "matchPackageNames": ["gradle/actions"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      // The tooling API is only published to the Gradle repository, which is
+      // added in SettingsPlugin.kt where Renovate can't see it
+      "matchPackageNames": ["org.gradle:gradle-tooling-api"],
+      "registryUrls": ["https://repo.gradle.org/gradle/libs-releases"]
     },
   ]
 }

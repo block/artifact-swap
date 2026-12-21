@@ -15,7 +15,7 @@ import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
-import org.mockito.kotlin.wheneverBlocking
+import org.mockito.kotlin.whenever
 import picocli.CommandLine
 import xyz.block.artifactswap.core.config.ArtifactSwapConfig
 import xyz.block.artifactswap.core.config.testArtifactSwapConfig
@@ -93,7 +93,7 @@ class ArtifactDownloaderCommandTest {
 
   @Test
   fun `GIVEN missing bom version WHEN executing THEN command finds best bom version`() = runTest {
-    wheneverBlocking { mockArtifactSyncBomLoader.findBestBomVersion(any()) }
+    whenever { mockArtifactSyncBomLoader.findBestBomVersion(any()) }
       .thenReturn(Result.success(FAKE_BOM_VERSION))
     fakeArtifactRepository.getBomResult = Result.success(FAKE_ARTIFACTS)
 
